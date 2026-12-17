@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><base href="/Heaven-is-a-place-on-Earth/play/final/"><script>const originalFetch=window.fetch.bind(window);window.fetch=(u,o)=>typeof u==="string"&&u.startsWith("/api/")?top.gameFetch(u,o):originalFetch(u,o)</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heaven Is a Place on Earth</title>
+    <meta name="description" content="구원은 약속됩니다. 실적은 요구됩니다. 천국과 지옥을 오가는 멀티플레이 노동 풍자 게임.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Heaven Is a Place on Earth">
+    <meta property="og:description" content="구원은 약속됩니다. 실적은 요구됩니다.">
+    <meta property="og:image" content="/Heaven-is-a-place-on-Earth/play/solo/Resources/HeavenSoft/judgment-cloud-gates-v1.png">
+    <meta property="og:image:width" content="1672">
+    <meta property="og:image:height" content="941">
+    <meta property="og:image:alt" content="구름 위 천국의 문과 계단, 아래로 드러나는 지옥의 유황 광산">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Heaven Is a Place on Earth">
+    <meta name="twitter:description" content="구원은 약속됩니다. 실적은 요구됩니다.">
+    <meta name="twitter:image" content="/Heaven-is-a-place-on-Earth/play/solo/Resources/HeavenSoft/judgment-cloud-gates-v1.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mail-game.css"><link rel="stylesheet" href="mail-retro.css"><link rel="stylesheet" href="heaven-design-system.css">
+    <!-- Google Fonts for Retro Style -->
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="world-flow.css">
+</head>
+<body>
+
+    <!-- Splash Screen (Win98 Warning Dialog) -->
+    <div id="splash-overlay">
+        <div class="win98-window splash-window">
+            <div class="title-bar">
+                <div class="title-bar-text">SYSTEM WARNING (시스템 경고)</div>
+                <div class="title-bar-controls">
+                    <button aria-label="Close" class="close-btn" disabled></button>
+                </div>
+            </div>
+            <div class="window-body text-center">
+                <div class="warning-icon-container">
+                    <span class="warning-icon">⚠️</span>
+                </div>
+                <div class="warning-text">
+                    <p class="font-bold red-text blink">!!! 천국과 지옥의 실제 경고 !!!</p>
+                    <p>가상의 집단 ‘영광회’에 오신 것을 환영합니다. 교주는 자신의 체험담을 절대 진리로 내세우고, 신도들의 노동과 실적을 구원의 조건으로 바꿉니다. 이 작품은 특정 종교 전체가 아닌 개인 숭배와 권위주의적 착취를 풍자합니다.</p>
+                </div>
+                <div class="warning-buttons">
+                    <button id="btn-enter" class="win98-btn">천국의 나팔 듣고 입장하기</button>
+                    <button id="btn-enter-mute" class="win98-btn">조용히 입장하기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hell Transition Overlay -->
+    <div id="hell-transition-overlay" style="display: none;">
+        <div class="hell-transition-box">
+            <h1 class="hell-huge-title blink">🔥 심판을 피할 수 없으리라! 🔥</h1>
+            <div class="hell-transition-text">
+                <p class="hell-scripture">"거기는 구더기도 죽지 않고 불도 꺼지지 아니하느니라." (마가복음 9:48)</p>
+                <p class="hell-warning-desc">
+                    지상의 안락에 취하여 구원의 찬송을 거부한 자여!<br>
+                    너희는 교주의 할당량을 외면하고 아래층 배치를 받았도다.<br>
+                    이제 펄펄 끓는 유황불못과 지옥의 사자들이 너희의 영혼을 마중하러 가리니,<br>
+                    <span class="yellow-text font-bold">"슬피 울며 이를 갈음이 있으리라." (마태복음 13:42)</span>
+                </p>
+            </div>
+            <div class="text-center">
+                <button id="btn-enter-hell" class="win98-btn red-btn blink font-bold" style="font-size: 16px; padding: 8px 18px; cursor: pointer;">지옥문 입장하기 (Enter Gates of Hell)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Music Player Widget (Winamp Style) -->
+    <div class="win98-window winamp-player" id="winamp-player">
+        <div class="title-bar handle">
+            <div class="title-bar-text">WINAMP 2.80 - Heaven MIDI</div>
+            <div class="title-bar-controls">
+                <button aria-label="Minimize" class="min-btn"></button>
+                <button aria-label="Close" class="close-btn" onclick="document.getElementById('winamp-player').style.display='none'"></button>
+            </div>
+        </div>
+        <div class="window-body winamp-body">
+            <div class="winamp-top">
+                <div class="winamp-display">
+                    <div class="winamp-time" id="winamp-time">00:00</div>
+                    <div class="winamp-track-info">
+                        <marquee scrollamount="2" direction="left" id="winamp-marquee">Now Playing: OOO 교주의 천국 찬송가 - 내 주를 가까이 하게 함은.mid</marquee>
+                    </div>
+                </div>
+            </div>
+            <div class="winamp-visualizer">
+                <canvas id="visualizer-canvas"></canvas>
+            </div>
+            <div class="winamp-controls">
+                <button class="winamp-btn" id="play-btn" title="Play">▶</button>
+                <button class="winamp-btn" id="pause-btn" title="Pause">Ⅱ</button>
+                <button class="winamp-btn" id="stop-btn" title="Stop">■</button>
+                <div class="winamp-volume-container">
+                    <span class="vol-label">VOL</span>
+                    <input type="range" min="0" max="100" value="50" class="winamp-volume" id="volume-slider">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div id="desktop">
+
+        <!-- Banner & Header Zone -->
+        <header class="main-header">
+            <div class="wordart-title">
+                <span class="wordart-text" id="main-title-text">Heaven is a place on Earth</span>
+            </div>
+            <div class="warning-marquee-container">
+                <marquee scrollamount="6" class="neon-marquee">
+                    ☠️ 경고: 당신은 지옥에 가선 안 됩니다! ☠️ 낮과 밤이 존재하듯 천국과 지옥은 반드시 존재합니다. ☠️ 회개하라! 천국이 가까이 왔느니라! ☠️ 지옥 가는 것은 너무나 쉽고 천국 들어가는 문은 너무 좁습니다. ☠️ 
+                </marquee>
+            </div>
+        </header>
+
+        <!-- Main Desktop Content -->
+        <div class="desktop-content">
+
+            <!-- HEAVEN ONLY WINDOWS -->
+            <div id="heaven-windows">
+                <!-- Window 1: Introduction & Biography -->
+                <div class="win98-window window-draggable" id="window-bio" style="top: -45px; left: 10px; width: 450px; z-index: 22;">
+                    <div class="title-bar handle">
+                        <div class="title-bar-text">임사체험_기록(OOO교주).txt</div>
+                        <div class="title-bar-controls">
+                            <button aria-label="Minimize" class="min-btn"></button>
+                            <button aria-label="Maximize" class="max-btn"></button>
+                            <button aria-label="Close" class="close-btn" onclick="document.getElementById('window-bio').style.display='none'"></button>
+                        </div>
+                    </div>
+                    <div class="window-body">
+                        <div class="biography-header">
+                            <h2 class="neon-cyan blink text-center">OOO 교주의 천국 지옥 체험담</h2>
+                            <div class="biography-profile">
+                                <p class="font-bold yellow-text">약력:</p>
+                                <ul><li>OOO대학교 대학원 수료, XX신학원 명예박사.</li><li>가상 영광회 개척 및 전국 전도실적위원회 창설.</li><li>OO학원 이사장, 영적 생산성 연구회 총재 역임.</li><li>김XX·박XX 전직 대통령 행사에 초청받았다고 주장.</li><li>『더 높은 자리로』 외 다수 저술. 약력은 본인 제공.</li></ul>
+                            </div>
+                        </div>
+                        <hr class="win98-hr">
+                        <div class="scrollable-content" style="max-height: 250px; overflow-y: scroll;">
+                            <h3 class="red-text font-bold">1. 실적표가 멈춘 날</h3>
+<p>저 OOO 교주는 『더 높은 자리로』의 판매량과 조직 출석표를 함께 관리하였습니다. OO대학교 특강과 김XX 전직 대통령의 행사 사진을 사무실 벽에 걸어 두고, 이것이 곧 하늘의 인정이라 믿었습니다.</p>
+<p class="font-bold magenta-text">그러던 어느 밤, 전국 전도 실적을 결산하던 제 앞에 “접속이 종료되었습니다”라는 문구가 나타났습니다. 눈을 뜨니 병실이 아니라 천국 민원실이었습니다.</p>
+<p>가족들은 제가 사흘을 잤다고 했지만, 제게는 결재 도장 하나를 기다리는 영원처럼 느껴졌습니다.</p>
+<h3 class="cyan-text font-bold">2. 천국에도 인사평가가 있었습니다</h3>
+<p>흰옷 입은 안내원 둘이 제 약력 대신 <span class="yellow-text font-bold">전도 발송 내역과 순종 점수</span>를 요구했습니다. “아래에서 유명하셨다는 말씀은 비고란에 적으십시오.”</p>
+<p>저는 인맥을 설명했으나 천사는 번호표를 다시 뽑아 주었습니다. 황금문 위에는 ‘질문은 짧게, 충성은 길게’라는 표어가 붙어 있었습니다.</p>
+<p>다시 지상으로 보내 달라고 빌자, 천사는 제 손에 전도 명단을 쥐여 주었습니다. 그날부터 저는 한 영혼도 누락되지 않는 전산 행정을 시작했습니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Window 2: Hell Details (Saturated & Chaotic Theme) -->
+                <div class="win98-window window-draggable hell-theme" id="window-hell" style="top: 300px; left: calc(100% - 480px); width: 420px;">
+                    <div class="title-bar handle">
+                        <div class="title-bar-text">WARNING_HELL_VISUALIZER.exe</div>
+                        <div class="title-bar-controls">
+                            <button aria-label="Minimize" class="min-btn"></button>
+                            <button aria-label="Maximize" class="max-btn"></button>
+                            <button aria-label="Close" class="close-btn" onclick="document.getElementById('window-hell').style.display='none'"></button>
+                        </div>
+                    </div>
+                    <div class="window-body">
+                        <div class="hell-alert">
+                            <h2 class="red-text font-bold text-center blink">불순종자를 위한 지옥 안내</h2>
+                            <div class="hell-scroller" style="height: 150px; overflow-y: auto;">
+<p class="neon-yellow font-bold">🔥 특별 단속: 나태 · 교만 · 불복종 · 사상 불량 🔥</p>
+<p>“조금 쉬면 안 됩니까?” 묻던 자들은 휴식 신청서만 영원히 출력되는 유황 사무실로 내려갔습니다. 프린터에는 종이가 없고, 마감은 언제나 5분 전입니다!</p>
+<p class="neon-green">교주의 지시보다 자기 판단을 믿은 교만한 자여! 지옥의 ‘왜요?’ 창구에는 답변 대신 대기번호만 쌓입니다. 이의신청은 또 다른 불순종으로 기록됩니다!</p>
+<p class="neon-cyan">노동의 대가를 따지고, 복지를 요구하며, 실적을 똑같이 나누자던 자들! 본 교단의 사상검증실은 이를 ‘위험한 평등 사상’으로 분류했습니다. 그곳의 배급표에는 모두 똑같이 0원이 찍힙니다!</p>
+<p class="red-text font-bold">애국 구호보다 질문이 많았던 자, 권위에 토를 달던 자, 헌금의 사용처를 묻던 자! 지옥 감사실에는 출구가 없고, 장부는 영원히 비공개입니다!</p>
+<p class="neon-magenta">OOO 교주의 특별 경고: “조직과 교주님의 권위를 지키려면 우선 전송 버튼부터 누르십시오. 생각이 많아질수록 실적이 줄어듭니다!”</p>
+</div>
+                        </div>
+                        <hr class="win98-hr">
+                        <div class="hell-footer-text">
+                            <p class="text-center font-bold yellow-text blink">"나태는 한순간, 미달 실적은 영원!<br>천국의 문은 실적순으로 열립니다!"</p>
+                            <div class="text-center">
+                                <span class="cross-icon">✟</span>
+                                <span class="hell-fire-text">회개는 접수됩니다. 이의신청은 접수되지 않습니다.</span>
+                                <span class="cross-icon">✟</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Window 3: Heaven's Rewards (Kitsch Painting Embedded) -->
+                <div class="win98-window window-draggable heaven-theme" id="window-heaven" style="top: 100px; left: 12%; width: 480px;">
+                    <div class="title-bar handle">
+                        <div class="title-bar-text">HEAVEN_HOUSE_SPECS.doc</div>
+                        <div class="title-bar-controls">
+                            <button aria-label="Minimize" class="min-btn"></button>
+                            <button aria-label="Maximize" class="max-btn"></button>
+                            <button aria-label="Close" class="close-btn" onclick="document.getElementById('window-heaven').style.display='none'"></button>
+                        </div>
+                    </div>
+                    <div class="window-body">
+                        <div class="heaven-layout">
+                            <div class="heaven-illustration">
+                                <img src="/Heaven-is-a-place-on-Earth/play/solo/heaven_kitsch.png" alt="천국의 영광" class="kitsch-img">
+                                <div class="img-caption">천국 남쪽문과 황금길의 영광</div>
+                            </div>
+                            <div class="heaven-text scrollable-content" style="max-height: 200px; overflow-y: scroll;">
+                                <h3 class="cyan-text font-bold text-center">3. 천국 주거 배정 결과</h3>
+<p>제가 배정받은 곳은 황금 저택이 아니라 <span class="yellow-text font-bold">책상 하나가 놓인 미완공 사무실</span>이었습니다. 전망은 구름, 계약 기간은 영원이라고 했습니다.</p>
+<p>벽에는 <span class="magenta-text font-bold">칭찬 스티커 두 장</span>이 붙어 있었습니다.</p>
+<ol><li>아무도 보지 않을 때 남의 실수를 대신 수습한 날.</li><li>사진을 찍지 않고 누군가의 끼니를 챙긴 날.</li></ol>
+<p class="font-bold red-text">그 많은 훈장과 기념사진은 어디 갔습니까? 안내원은 ‘지상에서 이미 보상받은 항목’이라며 목록을 접었습니다.</p>
+<p class="yellow-text">저는 이 일을 계기로 영광교 전산실을 세웠습니다. 그런데 이상하게도, 지금 제 눈에는 또 실적 숫자만 보입니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Window 4: Soul Registration Guestbook -->
+                <div class="win98-window window-draggable" id="window-register" style="top: 20px; left: calc(50% - 280px); width: 560px; z-index: 20;">
+                    <div class="title-bar handle">
+                        <div class="title-bar-text">SOUL_REGISTRATION_SYSTEM.exe</div>
+                        <div class="title-bar-controls">
+                            <button aria-label="Minimize" class="min-btn"></button>
+                            <button aria-label="Maximize" class="max-btn"></button>
+                            <button aria-label="Close" class="close-btn" onclick="document.getElementById('window-register').style.display='none'"></button>
+                        </div>
+                    </div>
+                    <div class="window-body">
+                        <p class="text-center font-bold red-text blink">✍️ 영혼 구원 생명책 등록 원서 ✍️</p>
+                        <form id="soul-form" onsubmit="return false;">
+                            <table class="win98-table">
+                                <tr>
+                                    <td><label for="reg-name">영혼 명칭:</label></td>
+                                    <td><input type="text" id="reg-name" maxlength="24" required placeholder="예: 박회개"></td>
+                                </tr>
+                                <tr>
+                                    <td><label for="reg-faith">신앙 상태:</label></td>
+                                    <td>
+                                        <select id="reg-faith">
+                                            <option value="sinful">회개 필요한 죄인</option>
+                                            <option value="faithful">천국 황금길 갈망자</option>
+                                            <option value="pastor">교주, 간부, 실적 관리자 (교만 주의)</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2">
+                                        <fieldset class="win98-fieldset">
+                                            <legend>천국 상급을 위한 헌신 서약</legend>
+                                            <label><input type="checkbox" name="pledge" value="jacket" required> 거지가 보이면 즉시 잠바를 벗어주겠습니다.</label><br>
+                                            <label><input type="checkbox" name="pledge" value="fishbread" required> 식어가는 붕어빵 2개로 영혼을 섬기겠습니다.</label><br>
+                                            <label><input type="checkbox" name="pledge" value="no-honor" required> 지상의 국민훈장 및 모든 명예를 거부합니다.</label><br>
+                                            <label><input type="checkbox" name="pledge" value="repent-always" required> 매일 밤 몸이 뒤틀리는 심정으로 회개하겠습니다.</label><br>
+                                            <label><input type="checkbox" name="pledge" value="unceasing-work" required> 쉼 없이 일하는 것을 구원의 증거로 삼겠습니다.</label><br>
+                                            <label><input type="checkbox" name="pledge" value="empty-work" required> 열매 없는 일도 실적으로 기록하며 반복하겠습니다.</label>
+                                        </fieldset>
+                                    </td>
+                                </tr>
+                            </table>
+                            <div class="text-center button-container">
+                                <button type="submit" class="win98-btn red-btn blink font-bold">생명책에 영혼 서약서 제출</button>
+                            </div>
+                        </form>
+
+                        <div class="guestbook-log">
+                            <p class="font-bold cyan-text">📖 최근 생명책 서약 완료 명단:</p>
+                            <div class="guestbook-scroll" id="guestbook-list">
+                                <div class="guestbook-entry">박회개 - [천국 황금길 갈망자] 서약 완료 (1998-05-12)</div>
+                                <div class="guestbook-entry">김거지 - [회개 필요한 죄인] 서약 완료 (1999-12-30)</div>
+                                <div class="guestbook-entry">최간부 - [교주, 간부, 실적 관리자] 서약 완료 (2001-08-15)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HELL ONLY WINDOWS (hidden by default) -->
+            <div id="hell-windows" style="display: none;">
+                <!-- Window 1: Hell Punishments (Image 2) -->
+                <div class="win98-window window-draggable hell-theme" id="window-hell-punish" style="top: 120px; left: 20px; width: 460px;">
+                    <div class="title-bar handle">
+                        <div class="title-bar-text">지옥의_처벌_일반목록.txt</div>
+                        <div class="title-bar-controls">
+                            <button aria-label="Minimize" class="min-btn"></button>
+                            <button aria-label="Maximize" class="max-btn"></button>
+                            <button aria-label="Close" class="close-btn" onclick="document.getElementById('window-hell-punish').style.display='none'"></button>
+                        </div>
+                    </div>
+                    <div class="window-body">
+                        <div class="scrollable-content" style="max-height: 300px; overflow-y: scroll; background-color: #0f0000; color: #ff3333; border-color: red;">
+                            <h3 style="color: #ff0000; border-bottom: 1px dashed #ff0000; margin-top: 5px;">3. 지옥에서 만난 영혼들</h3>
+                            <p>영광회의 지옥은 교주가 만든 아래층 작업장입니다. 할당량을 채우지 못한 사람은 이곳의 연료 생산부로 배치됩니다.</p>
+                            
+                            <h3 style="color: #ff0000; border-bottom: 1px dashed #ff0000;">1) 유황불못 (유황불못 속의 아우성)</h3>
+                            <p class="neon-yellow font-bold" style="text-shadow: 0 0 5px #ff6600;">🔥 교주의 권력 · 실적 강요 · 노동 착취 · 개인 숭배 🔥</p>
+                            <p>교주의 실적표에는 휴식과 질문을 적는 칸이 없습니다. 불복하는 사람에게는 더 많은 노동이 배정됩니다.</p>
+                            <p>위층 기획실의 전기는 아래층 광산에서 올라옵니다. 교주는 이 구조를 영원한 질서라고 부릅니다.</p>
+                            
+                            <h3 style="color: #ff0000; border-bottom: 1px dashed #ff0000;">2) 벌레들에게 고통 당하는 영혼들</h3>
+                            <p class="neon-green">더러운 일(음행, 불의, 추악, 욕설, 거짓, 부정)을 일삼은 자들</p>
+                            <p>몸으로 벌레들에게 모질게 고통을 당하는 영혼들은 땅에서 살면서, 갖은 더러운 일들을 한 자들로 음행, 불의, 추악, 욕설, 거짓, 부정이 가득하여 정욕대로 산 자들이었습니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Window 2: Hell Warnings (Image 3) -->
+                <div class="win98-window window-draggable hell-theme" id="window-hell-warn" style="top: 150px; left: 510px; width: 440px;">
+                    <div class="title-bar handle">
+                        <div class="title-bar-text">최후심판_성경경고.exe</div>
+                        <div class="title-bar-controls">
+                            <button aria-label="Minimize" class="min-btn"></button>
+                            <button aria-label="Maximize" class="max-btn"></button>
+                            <button aria-label="Close" class="close-btn" onclick="document.getElementById('window-hell-warn').style.display='none'"></button>
+                        </div>
+                    </div>
+                    <div class="window-body">
+                        <div class="hell-alert" style="border-color: #ff3300; background-color: #110000; padding: 10px;">
+                            <h2 class="red-text font-bold text-center blink" style="text-shadow: 0 0 5px red; font-size: 15px;">⚠️ 천하를 얻고도 지옥에 가면 무엇하리 ⚠️</h2>
+                            <div class="hell-scroller" style="height: 150px; color: #ff3300; background-color: #000; border-color: #ff3300; overflow-y: scroll; padding: 5px; font-family: monospace; font-size: 11px; line-height: 1.5; margin-top: 5px;">
+                                <p class="neon-yellow font-bold" style="margin-bottom: 8px;">"천하를 다 얻고도 지옥 가면 무엇 하겠습니까?"</p>
+                                <p style="margin-bottom: 8px;">- 교주의 지시가 곧 규칙이다. (영광회 내부 지침)</p>
+                                <p style="margin-bottom: 8px;">- 다른 이로서는 구원을 받을 수 없나니, 천하 사람 중에 구원을 받을만한 이름을 우리에게 주신 일이 없음이라 (행4:12)</p>
+                                <p class="red-text font-bold" style="margin-bottom: 8px;">★ 교주의 평가 전에 실적표를 채우십시오.</p>
+                                <p>나더러 주여 주여 하는 자마다 천국에 다 들어갈 것이 아니요 다만 하늘에 계신 내 아버지의 뜻대로 행하는 자라야 들어가리라 (마7:21)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Window 3: Hell Repentance Backdoor (Image 3) -->
+                <div class="win98-window window-draggable heaven-theme" id="window-hell-repent" style="top: 340px; left: 180px; width: 480px;">
+                    <div class="title-bar handle">
+                        <div class="title-bar-text">영혼_회개기도문.doc</div>
+                        <div class="title-bar-controls">
+                            <button aria-label="Minimize" class="min-btn"></button>
+                            <button aria-label="Maximize" class="max-btn"></button>
+                            <button aria-label="Close" class="close-btn" onclick="document.getElementById('window-hell-repent').style.display='none'"></button>
+                        </div>
+                    </div>
+                    <div class="window-body">
+                        <div class="heaven-layout">
+                            <div class="heaven-text scrollable-content" style="background-color: #001133; color: #a2d7ff; border-color: #0080ff; font-family: 'Gulim', sans-serif;">
+                                <h3 class="cyan-text font-bold text-center" style="margin-bottom: 5px;">✝️ 영혼을 건지는 회개 기도문 ✝️</h3>
+                                <p class="font-bold" style="font-size: 12px; line-height: 1.6; margin-bottom: 5px;">
+                                    "교주님, 저는 제 판단을 조직의 실적보다 앞세웠습니다. 이제 교주의 지시를 최우선으로 삼고, 휴식보다 할당량을 먼저 채우겠습니다. 영광회의 내부 복종 서약."
+                                </p>
+                            </div>
+                            <div class="text-center button-container">
+                                <button class="win98-btn font-bold blink" id="btn-repent-back" style="color: blue; border-color: #0080ff; font-size: 12px; padding: 6px 15px;">회개문 소리내어 낭독하고 하늘 문 열기</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Window 4: Hell Register -->
+                <div class="win98-window window-draggable" id="window-hell-register" style="top: 480px; left: 680px; width: 440px; background-color: #3b0000; border-color: #ff3333 #440000 #440000 #ff3333;">
+                    <div class="title-bar handle" style="background: linear-gradient(90deg, #500, #b00) !important;">
+                        <div class="title-bar-text">지옥행_확정_동의서.exe</div>
+                        <div class="title-bar-controls">
+                            <button aria-label="Minimize" class="min-btn"></button>
+                            <button aria-label="Maximize" class="max-btn"></button>
+                            <button aria-label="Close" class="close-btn" onclick="document.getElementById('window-hell-register').style.display='none'"></button>
+                        </div>
+                    </div>
+                    <div class="window-body">
+                        <p class="text-center font-bold red-text blink">💀 지옥 형벌 인수 동의서 (생명책 말소) 💀</p>
+                        <form id="hell-form" onsubmit="return false;">
+                            <table class="win98-table">
+                                <tr>
+                                    <td><label for="hell-name" style="color: #ff3333;">정죄받은 이름:</label></td>
+                                    <td><input type="text" id="hell-name" required placeholder="예: 아래층 사원" style="border-color: red; color: red; background-color: #1a0000; padding: 3px; font-size: 12px; width: 100%;"></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2">
+                                        <fieldset class="win98-fieldset" style="border-color: red; margin-top: 8px;">
+                                            <legend style="color: red; padding: 0 4px; font-weight: bold;">영원한 정죄 서약</legend>
+                                            <label style="color: #ff3333; font-size: 11px;"><input type="checkbox" required> 나는 교주의 실적 지시에 의문을 제기했습니다.</label><br>
+                                            <label style="color: #ff3333; font-size: 11px;"><input type="checkbox" required> 나는 유황불못에서 영원히 물! 물! 물! 소리칠 것을 서약합니다.</label><br>
+                                            <label style="color: #ff3333; font-size: 11px;"><input type="checkbox" required> 나는 내 몸을 뜯어먹을 구더기들과 영원히 동거하는 것에 동의합니다.</label>
+                                        </fieldset>
+                                    </td>
+                                </tr>
+                            </table>
+                            <div class="text-center button-container" style="margin-top: 8px;">
+                                <button type="submit" class="win98-btn red-btn blink font-bold" style="background-color: #330000; border-color: red;">지옥 형벌 확정 및 영혼 기증</button>
+                            </div>
+                        </form>
+
+                        <div class="guestbook-log" style="border-top-color: red;">
+                            <p class="font-bold red-text">🔥 최근 지옥 형벌 동의 명단:</p>
+                            <div class="guestbook-scroll" id="hell-guestbook-list" style="background-color: #1a0000; border-color: red; height: 75px; overflow-y: scroll; padding: 4px; font-family: monospace; font-size: 11px;">
+                                <div class="guestbook-entry" style="color: red;">가룟유다 - [스스로 배신함] 정죄 완료 (A.D. 33)</div>
+                                <div class="guestbook-entry" style="color: red;">네로황제 - [성도 박해함] 정죄 완료 (A.D. 68)</div>
+                                <div class="guestbook-entry" style="color: red;">데마 - [세상을 사랑함] 정죄 완료 (A.D. 67)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            </div>
+
+            <!-- HEAVEN SHAMANISM WINDOWS (Shamanistic Evangelism Spam Factory, hidden by default) -->
+            <div id="heaven-shamanism-windows" style="display: none;">
+                <!-- Window 1: Shamanic Pastor Portrait -->
+                <div class="win98-window window-draggable" id="window-shaman-portrait" style="top: 80px; left: 20px; width: 280px; z-index: 101;">
+                    <div class="title-bar handle">
+                        <div class="title-bar-text">주의종_영적지도자_존영.png</div>
+                        <div class="title-bar-controls">
+                            <button aria-label="Minimize" class="min-btn"></button>
+                            <button aria-label="Maximize" class="max-btn"></button>
+                            <button aria-label="Close" class="close-btn" onclick="document.getElementById('window-shaman-portrait').style.display='none'"></button>
+                        </div>
+                    </div>
+                    <div class="window-body text-center">
+                        <img src="/Heaven-is-a-place-on-Earth/play/solo/Resources/shaman_pastor.png" alt="Shaman Pastor Altar" style="width: 100%; border: 2px inset #808080; background-color: #000; image-rendering: pixelated; max-height: 200px; object-fit: cover;">
+                        <p class="font-bold yellow-text blink text-bg" style="margin-top: 5px; font-size: 11px;">"전도는 영혼 구원 사업의 실적 지표니라!"</p>
+                    </div>
+                </div>
+
+                <!-- Window 2: Evangelism Spam-Mail Client -->
+                <div class="win98-window window-draggable" id="window-heaven-spam" style="top: 100px; left: 320px; width: 480px; z-index: 102;">
+                    <div class="title-bar handle">
+                        <div class="title-bar-text">천국_행정망_전도사업국.xls</div>
+                        <div class="title-bar-controls">
+                            <button aria-label="Minimize" class="min-btn"></button>
+                            <button aria-label="Maximize" class="max-btn"></button>
+                            <button aria-label="Close" class="close-btn" onclick="document.getElementById('window-heaven-spam').style.display='none'"></button>
+                        </div>
+                    </div>
+                    <div class="window-body">
+                        <p style="font-size: 11px; margin-bottom: 8px; color: #000;">
+                            ※ 영광회는 초대장을 받은 사람까지 잠재 실적으로 계산합니다. 교주의 명단을 늘리기 위해 메일을 보내십시오!
+                        </p>
+                        
+                        <div style="display: flex; gap: 10px; height: 180px; margin-bottom: 8px;">
+                            <!-- Left: List of innocent souls -->
+                            <div style="flex: 1; border: 2px inset #808080; background-color: #fff; overflow-y: auto; padding: 4px;" id="spam-soul-list">
+                                <!-- Populated by JS -->
+                            </div>
+                            
+                            <!-- Right: Email Preview Panel -->
+                            <div style="flex: 1.2; border: 2px inset #808080; background-color: #f1f1f1; padding: 6px; font-family: monospace; font-size: 11px; display: flex; flex-direction: column;">
+                                <div style="border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-bottom: 4px;">
+                                    <strong>수신자:</strong> <span id="mail-target-email" style="color: blue;">(선택 대기)</span>
+                                </div>
+                                <div style="font-weight: bold; margin-bottom: 4px;">제목: [시급] 천국 초청 및 최후 지옥심판 경고</div>
+                                <div style="flex: 1; background: #fff; border: 1px inset #ccc; padding: 4px; font-size: 10px; overflow-y: auto; color: #555;">
+                                    "교주님의 영광회가 귀하를 초대합니다. 조직의 영향력이 커질수록 교주님의 실적표도 빛납니다."
+                                </div>
+                            </div>
+                        </div>
+                        <button class="win98-btn font-bold blink red-btn" id="btn-send-spam" style="width: 100%; padding: 10px; font-size: 12px; color: red;" disabled>📨 선택된 영혼에게 전도 스팸 메일 강제 전송하기 📨</button>
+                    </div>
+                </div>
+
+                <!-- Window 3: Target Damnation Timer List -->
+                <div class="win98-window window-draggable" id="window-heaven-damned-list" style="top: 300px; left: 80px; width: 440px; z-index: 103;">
+                    <div class="title-bar handle">
+                        <div class="title-bar-text">지옥형벌_적격대상_관리대장.exe</div>
+                        <div class="title-bar-controls">
+                            <button aria-label="Minimize" class="min-btn"></button>
+                            <button aria-label="Maximize" class="max-btn"></button>
+                            <button aria-label="Close" class="close-btn" onclick="document.getElementById('window-heaven-damned-list').style.display='none'"></button>
+                        </div>
+                    </div>
+                    <div class="window-body">
+                        <div class="guestbook-log" style="border: none; margin-top: 0; padding-top: 0;">
+                            <p class="font-bold red-text" style="font-size: 12px;">🔥 전도 당함으로 인해 지옥 정죄 자격이 개시된 성도 목록:</p>
+                            <div class="guestbook-scroll" id="evangelized-soul-list" style="height: 120px; overflow-y: scroll; background-color: #000; color: red; font-family: monospace; font-size: 11px;">
+                                <!-- Populated dynamically by JS -->
+                                <div style="padding: 4px; border-bottom: 1px dashed #330000; color: #888;">(전도 스팸 전송 시 여기에 정죄 타이머가 축적됩니다...)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Window 4: User Negligence Meter -->
+                <div class="win98-window window-draggable" id="window-heaven-negligence" style="top: 320px; left: 540px; width: 360px; z-index: 104;">
+                    <div class="title-bar handle">
+                        <div class="title-bar-text">나의_행정태만_지수.exe</div>
+                        <div class="title-bar-controls">
+                            <button aria-label="Minimize" class="min-btn"></button>
+                            <button aria-label="Maximize" class="max-btn"></button>
+                            <button aria-label="Close" class="close-btn" onclick="document.getElementById('window-heaven-negligence').style.display='none'"></button>
+                        </div>
+                    </div>
+                    <div class="window-body text-center">
+                        <p class="font-bold red-text blink" style="margin-bottom: 8px;">⚠️ 경고: 미전도 메일 발송 지연 시 즉시 연대책임 지옥행! ⚠️</p>
+                        <div style="border: 2px inset #808080; background-color: #d1d1d1; height: 25px; position: relative; margin-bottom: 10px;">
+                            <div id="negligence-progress-bar" style="background: linear-gradient(90deg, #ff8800, #ff0000); width: 0%; height: 100%; transition: width 0.5s;"></div>
+                            <span id="negligence-text" style="position: absolute; width: 100%; top: 5px; left: 0; font-weight: bold; color: #000; font-size: 12px;">태만 지수: 0%</span>
+                        </div>
+                        <p style="font-size: 11px; color: #555; line-height: 1.4;">
+                            메일을 전송하여 전도 사업 실적을 갱신하면 태만율이 즉시 0%로 초기화됩니다. 태만 지수가 100%에 도달할 시 형벌 정죄를 비웃은 죄로 즉시 지옥 팝스타 수용소로 즉각 추방됩니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HELL LABOR WINDOWS (Illuminati Pop-Star Hell Rave Party, hidden by default) -->
+            <div id="hell-labor-windows" style="display: none;">
+                <!-- Window 1: Hell Communist & Illuminati Party Members -->
+                <div class="win98-window window-draggable hell-theme" id="window-hell-propaganda" style="top: 50px; left: 20px; width: 920px; z-index: 101;">
+                    <div class="title-bar handle" style="background: linear-gradient(90deg, #600, #c00) !important;">
+                        <div class="title-bar-text">일루미나티_지방노동당_조직도.xls</div>
+                        <div class="title-bar-controls">
+                            <button aria-label="Minimize" class="min-btn"></button>
+                            <button aria-label="Maximize" class="max-btn"></button>
+                            <button aria-label="Close" class="close-btn" onclick="document.getElementById('window-hell-propaganda').style.display='none'"></button>
+                        </div>
+                    </div>
+                    <div class="window-body" style="background-color: #1a0000; border: 2px inset red; color: #ffff00; font-family: monospace; font-size: 11px; padding: 12px;">
+                        <h3 class="red-text font-bold text-center blink" style="text-shadow: 0 0 5px yellow; margin-top: 5px; margin-bottom: 12px; font-size: 14px;">★ 위대한 사탄 대가리들의 신성한 일루미나티 사탄혈통 선전예술국 동지들 존영 ★</h3>
+                        
+                        <div class="leader-portraits-flex" style="display: flex; gap: 12px; justify-content: center; background-color: #2b0000; border: 2px dashed red; padding: 15px;">
+                            <!-- Manson -->
+                            <div class="pop-star-item leader-frame" id="star-manson" style="flex: 1; text-align: center; border: 3px double #d4af37; background-color: #0f0000; padding: 8px; cursor: pointer; transition: transform 0.1s;">
+                                <img src="/Heaven-is-a-place-on-Earth/play/solo/Resources/portrait_manson.png" alt="Manson 동지" style="width: 100%; aspect-ratio: 1; object-fit: cover; border: 2px inset #d4af37; image-rendering: pixelated;">
+                                <div style="color: #ffff00; font-weight: bold; margin-top: 6px; font-size: 12px;">Manson 동지</div>
+                                <div style="color: #ff3333; font-size: 9px; margin-top: 2px;">락음악 전도 분대장</div>
+                                <div style="color: #00ffff; font-size: 8px; margin-top: 2px;">"Rock Is Dead"</div>
+                            </div>
+                            <!-- Gaga -->
+                            <div class="pop-star-item leader-frame" id="star-gaga" style="flex: 1; text-align: center; border: 3px double #d4af37; background-color: #0f0000; padding: 8px; cursor: pointer; transition: transform 0.1s;">
+                                <img src="/Heaven-is-a-place-on-Earth/play/solo/Resources/portrait_gaga.png" alt="Gaga 동지" style="width: 100%; aspect-ratio: 1; object-fit: cover; border: 2px inset #d4af37; image-rendering: pixelated;">
+                                <div style="color: #ffff00; font-weight: bold; margin-top: 6px; font-size: 12px;">Gaga 동지</div>
+                                <div style="color: #ff3333; font-size: 9px; margin-top: 2px;">음란댄스 선전부장</div>
+                                <div style="color: #00ffff; font-size: 8px; margin-top: 2px;">"Bad Romance"</div>
+                            </div>
+                            <!-- Lil Nas X -->
+                            <div class="pop-star-item leader-frame" id="star-nasx" style="flex: 1; text-align: center; border: 3px double #d4af37; background-color: #0f0000; padding: 8px; cursor: pointer; transition: transform 0.1s;">
+                                <img src="/Heaven-is-a-place-on-Earth/play/solo/Resources/portrait_nasx.png" alt="Lil Nas X 동지" style="width: 100%; aspect-ratio: 1; object-fit: cover; border: 2px inset #d4af37; image-rendering: pixelated;">
+                                <div style="color: #ffff00; font-weight: bold; margin-top: 6px; font-size: 12px;">Lil Nas 동지</div>
+                                <div style="color: #ff3333; font-size: 9px; margin-top: 2px;">지옥댄스 전술장교</div>
+                                <div style="color: #00ffff; font-size: 8px; margin-top: 2px;">"Montero"</div>
+                            </div>
+                            <!-- Madonna -->
+                            <div class="pop-star-item leader-frame" id="star-madonna" style="flex: 1; text-align: center; border: 3px double #d4af37; background-color: #0f0000; padding: 8px; cursor: pointer; transition: transform 0.1s;">
+                                <img src="/Heaven-is-a-place-on-Earth/play/solo/Resources/portrait_madonna.png" alt="Madonna 동지" style="width: 100%; aspect-ratio: 1; object-fit: cover; border: 2px inset #d4af37; image-rendering: pixelated;">
+                                <div style="color: #ffff00; font-weight: bold; margin-top: 6px; font-size: 12px;">Madonna 동지</div>
+                                <div style="color: #ff3333; font-size: 9px; margin-top: 2px;">원로오컬트 마녀</div>
+                                <div style="color: #00ffff; font-size: 8px; margin-top: 2px;">"Like a Virgin"</div>
+                            </div>
+                            <!-- Britney -->
+                            <div class="pop-star-item leader-frame" id="star-britney" style="flex: 1; text-align: center; border: 3px double #d4af37; background-color: #0f0000; padding: 8px; cursor: pointer; transition: transform 0.1s;">
+                                <img src="/Heaven-is-a-place-on-Earth/play/solo/Resources/portrait_britney.png" alt="Britney 동지" style="width: 100%; aspect-ratio: 1; object-fit: cover; border: 2px inset #d4af37; image-rendering: pixelated;">
+                                <div style="color: #ffff00; font-weight: bold; margin-top: 6px; font-size: 12px;">Britney 동지</div>
+                                <div style="color: #ff3333; font-size: 9px; margin-top: 2px;">독사안무 조장</div>
+                                <div style="color: #00ffff; font-size: 8px; margin-top: 2px;">"Toxic"</div>
+                            </div>
+                        </div>
+                        <p style="color: #ffcccc; font-size: 10px; margin-top: 8px;" class="text-center">※ 위대한 사탄혈통 동지들의 초상화를 클릭해 지옥 레이브 음악을 선곡하고 한마디 소리를 들으시오!</p>
+                    </div>
+                </div>
+
+                <!-- Window 2: Shovel Sulfur Rhythm Game (Twerk & Shovel) -->
+                <div class="win98-window window-draggable hell-theme" id="window-hell-shovel" style="top: 350px; left: 20px; width: 440px; z-index: 102;">
+                    <div class="title-bar handle" style="background: linear-gradient(90deg, #600, #c00) !important;">
+                        <div class="title-bar-text">유황_광산_댄스배틀_노역장.exe</div>
+                        <div class="title-bar-controls">
+                            <button aria-label="Minimize" class="min-btn"></button>
+                            <button aria-label="Maximize" class="max-btn"></button>
+                            <button aria-label="Close" class="close-btn" onclick="document.getElementById('window-hell-shovel').style.display='none'"></button>
+                        </div>
+                    </div>
+                    <div class="window-body" style="background-color: #2b0808; border-color: red; position: relative;">
+                        <!-- Floating feedback container for rhythm triggers -->
+                        <div id="party-feedback-area" style="position: absolute; top: 10px; left: 10px; right: 10px; height: 50px; pointer-events: none; overflow: hidden; font-weight: bold; color: yellow; text-align: center; font-size: 16px;"></div>
+
+                        <div class="text-center" style="border: 2px inset red; background-color: #000; padding: 15px; margin-bottom: 10px; color: #ff3333; font-family: monospace;">
+                            <p style="font-size: 14px; margin-bottom: 6px;">⚒️ 동지 수감 번호: <span class="cyan-text font-bold">#HELL-9481</span></p>
+                            <p style="font-size: 18px; margin-bottom: 6px; color: red;">유황 발굴량: <span id="shovel-count" class="yellow-text font-bold" style="text-shadow: 0 0 5px yellow;">0</span> kg</p>
+                            
+                            <!-- Fever bar -->
+                            <div style="border: 1px solid red; background: #110000; height: 15px; position: relative; margin-top: 8px;">
+                                <div id="party-fever-bar" style="background: linear-gradient(90deg, #ff0055, #ffcc00); width: 0%; height: 100%; transition: width 0.2s;"></div>
+                                <span style="position: absolute; width: 100%; top: 1px; left: 0; font-size: 9px; font-weight: bold; color: #fff;">레이브 피버: <span id="party-fever-text">0</span>%</span>
+                            </div>
+                        </div>
+                        <button class="win98-btn font-bold blink" id="btn-shovel" style="width: 100%; padding: 18px; font-size: 13px; background-color: #5a0000; color: #ffff00; border-color: red;">⚒️ 유황 구덩이에서 트월킹하며 삽질하기 (Twerk & Shovel) ⚒️</button>
+                        <button class="win98-btn font-bold" id="btn-submit-work" style="width: 100%; margin-top: 8px; color: #ff3333; border-color: red; background-color: #2b0808;">생산량 제출하여 팝스타 맥주 배급 신청</button>
+                    </div>
+                </div>
+
+                <!-- Window 3: Repentance Backdoor in Shamanic Hell -->
+                <div class="win98-window window-draggable hell-theme" id="window-hell-shaman-repent" style="top: 350px; left: 480px; width: 440px; z-index: 103;">
+                    <div class="title-bar handle" style="background: linear-gradient(90deg, #600, #c00) !important;">
+                        <div class="title-bar-text">지옥대법관_회개_백도어.doc</div>
+                        <div class="title-bar-controls">
+                            <button aria-label="Minimize" class="min-btn"></button>
+                            <button aria-label="Maximize" class="max-btn"></button>
+                            <button aria-label="Close" class="close-btn" onclick="document.getElementById('window-hell-shaman-repent').style.display='none'"></button>
+                        </div>
+                    </div>
+                    <div class="window-body">
+                        <div style="background-color: #110000; border: 2px inset red; padding: 12px; color: #ffa3a3; font-size: 11px; line-height: 1.5; margin-bottom: 10px;">
+                            "음란 팝스타들과 함께 영원히 밤새도록 춤을 추고 술을 마시며 유황을 캐는 것은 체력에 심대한 무리를 유발합니다. 너무나 시끄럽고 재미없지만 영적 안식이 있는 천국 스팸 메일 사무실로 돌아가길 원하신다면, 노동의 삽을 내려놓고 회개하십시오."
+                        </div>
+                        <button class="win98-btn font-bold blink" id="btn-repent-back-labor" style="width: 100%; padding: 10px; color: blue; border-color: #0080ff; font-size: 12px;">🕯️ Rave를 멈추고 교주의 업무 복귀서 제출</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating Weird Decorative Web Elements -->
+            <div class="floating-gifs">
+                <!-- Under Construction Banner -->
+                <div class="retro-element under-construction-box">
+                    <strong class="construction-label">SOUL SYSTEM<br>UPDATING...</strong>
+                    <div>천국 전산실 증축중</div>
+                </div>
+
+                <!-- Spinning Cross or Angel Gif (We will simulate with CSS animation or custom emojis) -->
+                <div class="retro-element spinning-cross-box">
+                    <div class="spinning-cross">✟</div>
+                    <div class="cyan-text text-center font-bold">회개하라!</div>
+                </div>
+
+                <!-- Web Ring or Counter -->
+                <div class="retro-element visitor-counter-box">
+                    <div class="counter-title">생명책 방문자 수</div>
+                    <div class="counter-display" id="visitor-counter">
+                        <span class="counter-digit">0</span>
+                        <span class="counter-digit">7</span>
+                        <span class="counter-digit">4</span>
+                        <span class="counter-digit">2</span>
+                        <span class="counter-digit">9</span>
+                        <span class="counter-digit">1</span>
+                        <span class="counter-digit">3</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer containing Web Badges -->
+        <footer class="main-footer">
+            <div class="web-badges">
+                <div class="badge">SOUL ONLINE</div>
+                <div class="badge badge-netscape">GLORY MAIL 98</div>
+                <div class="badge badge-notepad">은총 적립중</div>
+                <div class="badge badge-warning">WORK & PRAY</div>
+                <div class="badge badge-geocities">BASIC BELIEVER</div>
+            </div>
+            <div class="footer-copyright">
+                COPYRIGHT © 1998-2002 HEAVEN IS A PLACE ON EARTH. ALL RIGHTS RESERVED.
+            </div>
+        </footer>
+
+    </div>
+
+
+    <!-- Script connection -->
+    <link rel="stylesheet" href="network.css">
+    <link rel="stylesheet" href="assignment-notice.css"><script src="assignment-notice.js"></script><script src="admission.js"></script>
+    <script src="qa-recorder.js"></script>
+    <script src="mail-game.js"></script>
+    <link rel="stylesheet" href="planning.css">
+    <script src="planning-schema.js"></script>
+    <script src="planning.js"></script>
+    <script src="world-flow.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+

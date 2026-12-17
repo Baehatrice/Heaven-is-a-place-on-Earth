@@ -1,0 +1,1 @@
+window.addEventListener('load',()=>{document.getElementById('btn-enter-mute')?.click();window.HeavenNet=undefined;window.HeavenFlow=undefined;window.HeavenMail.start('스킬트리 원본',{remote:true,seed:941});document.getElementById('mg-intro')?.close();document.getElementById('mg-tree-open2')?.click();});
