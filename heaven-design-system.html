@@ -1,0 +1,42 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영광회 · 출입 심사</title><link rel="icon" href="/Heaven-is-a-place-on-Earth/play/solo/Resources/HeavenComponents/icons/key.png">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#72b3f5 url('/Heaven-is-a-place-on-Earth/play/solo/Resources/heaven-clouds-98.png') center/cover fixed;color:#141323;font:14px Gulim,Dotum,sans-serif;padding:30px 16px 62px}
+main{width:min(480px,100%);filter:drop-shadow(6px 8px 0 #12245e55)}
+form,button,footer{background:#c6c6c6;border:2px solid;border-color:#fff #111 #111 #fff;box-shadow:inset 1px 1px #e6e6e6,inset -1px -1px #777}form{padding:4px}header{display:flex;align-items:center;gap:6px;color:white;background:linear-gradient(90deg,#000078,#1165ae);padding:4px 5px;font-weight:bold}header img,footer img{width:21px;height:21px;object-fit:contain}header span{margin-left:auto;font:12px monospace}
+.banner{position:relative;isolation:isolate;margin-top:5px;height:148px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#12377c url('/Heaven-is-a-place-on-Earth/play/solo/Resources/HeavenSoft/judgment-cloud-gates-v1.png') center 34%/cover;border:2px inset white;color:white;text-shadow:1px 2px 2px navy} .banner:before{content:'';position:absolute;inset:0;background:linear-gradient(#040f6255,#18175833,#00094acc);z-index:-1}
+h1{margin:6px 0 12px;font:italic bold clamp(28px,7.8vw,43px)/.86 Georgia,serif;text-align:center;color:#fffbdc;text-shadow:2px 2px #101452,0 0 10px #081440}small{font:bold 11px Georgia;letter-spacing:3px;color:#fff6aa}.banner b{font:bold 13px Batang,serif;letter-spacing:3px}
+section{margin:18px 16px 10px;display:grid;grid-template-columns:68px 1fr;gap:12px;align-items:center}section img{width:66px;height:66px;object-fit:contain;image-rendering:pixelated}h2{margin:0 0 7px;font-size:18px;color:#000078}p{margin:0;line-height:1.55;word-break:keep-all}
+label{margin:12px 18px;display:flex;align-items:center;gap:12px;font-weight:bold}input{flex:1;min-width:0;background:white;border:2px inset #eee;padding:7px;font:17px monospace;letter-spacing:2px}input:focus{outline:1px dotted navy;outline-offset:2px}
+nav{margin:16px 18px 14px;border-top:1px solid #888;box-shadow:inset 0 1px white;padding-top:14px;display:flex;justify-content:end;gap:10px}button{font:inherit;min-width:94px;height:33px;cursor:pointer}button:active{border-style:inset}button[type=submit]{outline:1px solid #111;font-weight:bold}output{display:block;margin:0 3px 2px;border:2px inset #eee;padding:5px 8px;font-size:12px}output.bad{color:#9a0012;font-weight:bold}
+footer{position:fixed;bottom:0;left:0;right:0;border-width:2px 0 0;padding:5px 9px;display:flex;align-items:center;gap:8px;font-weight:bold}time{margin-left:auto;border:2px inset #eee;padding:4px 10px;font-size:12px} @media(max-width:420px){section{margin:14px 8px;grid-template-columns:52px 1fr}section img{width:50px}label,nav{margin:12px 8px}.banner{height:128px}header span{font-size:10px}p{font-size:13px}}
+</style></head><body><main><form autocomplete="off"><header><img src="/Heaven-is-a-place-on-Earth/play/solo/Resources/HeavenComponents/icons/key.png" alt="">영광회 출입 관리<span>ACCESS.EXE</span></header>
+<div class="banner"><small>✦ GLORY AUTHORITY ✦</small><h1>Heaven is a<br>place on earth</h1><b>구원은 약속됩니다. 실적은 요구됩니다.</b></div>
+<section><img src="/Heaven-is-a-place-on-Earth/play/solo/Resources/HeavenComponents/icons/heaven-gate.png" alt=""><div><h2 id="dest">영광회 중앙 전산실</h2><p>영광회에서 발급한 암호를 입력하십시오.</p></div></section>
+<label for="pw">입장 암호<input id="pw" type="password" required maxlength="128" autocomplete="off" autofocus spellcheck="false" autocapitalize="none"></label>
+<nav><button type="button" id="show">암호 보기</button><button type="submit" id="enter">입장하기</button></nav>
+<output id="msg" role="status">◆  출입 허가 대기 중</output></form></main>
+<footer><img src="/Heaven-is-a-place-on-Earth/play/solo/Resources/HeavenComponents/icons/globe-cross.png" alt=""> 영광회 전산망 <time></time></footer>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id),input=$('pw'),msg=$('msg'),btn=$('enter')
+ document.querySelector('time').textContent=new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})
+ if(location.pathname.includes('/play/solo/'))$('dest').textContent=new URLSearchParams(location.search).get('play')==='hell'?'유황 채굴장 · 1인 근무':'전도 메일 전산실 · 1인 근무'
+ const arr=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+ $('show').onclick=()=>{input.type=input.type==='password'?'text':'password';$('show').textContent=input.type==='password'?'암호 보기':'암호 숨기기';input.focus()}
+ async function openGate(inherited){
+ btn.disabled=true;msg.className='';msg.textContent='◆  출입 명부 대조 중…'
+ let key,data
+ try{
+ if(!crypto.subtle||!window.DecompressionStream)throw Error('browser')
+ key=inherited||await crypto.subtle.deriveKey({name:'PBKDF2',salt:arr('o0Y7KjE96xQYLO2B6VciMg=='),iterations:600000,hash:'SHA-256'},await crypto.subtle.importKey('raw',new TextEncoder().encode(input.value),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt'])
+ data=await crypto.subtle.decrypt({name:'AES-GCM',iv:arr('yj1bxB3He+yZjDVG')},key,arr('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'))
+ }catch(e){btn.disabled=false;msg.className='bad';msg.textContent=e.name==='OperationError'?'✖  암호가 일치하지 않습니다. 다시 입력해 주세요.':'최신 Chrome 또는 Safari에서 다시 열어 주세요.';input.select();return}
+ input.value=''
+ const html=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+ document.open();window.__gloryKey=key;document.write(html);document.close()
+ }
+ document.querySelector('form').onsubmit=e=>{e.preventDefault();openGate()}
+ if(parent!==window){try{if(parent.__gloryKey)openGate(parent.__gloryKey)}catch{}}
+})()
+</script></body></html>

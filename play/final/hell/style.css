@@ -1,0 +1,266 @@
+:root{font:12px 'Malgun Gothic',Tahoma,sans-serif;color:#e7dec8;background:#101018;--gold:#e9c94f;--edge:#9a9183;--purple:#493567}*{box-sizing:border-box}body{margin:0;background:repeating-linear-gradient(135deg,#191522 0 2px,#111016 2px 5px);min-height:100vh}button,a{font:inherit}button{cursor:pointer;color:#eee5cb;background:linear-gradient(#63566f,#3c324c 48%,#211a2c 52%,#393046);border:2px outset #aa9cba;padding:7px 9px}button:hover:not(:disabled){color:#fff6a3;filter:brightness(1.15)}button:disabled{opacity:.4;cursor:default}button:focus-visible,canvas:focus-visible,[tabindex]:focus-visible,a:focus-visible{outline:2px solid #ffe978;outline-offset:2px}[hidden]{display:none!important}.masthead{display:flex;align-items:center;gap:14px;padding:10px 22px 7px;background:linear-gradient(90deg,#17101e,#382b43,#17101e);border-bottom:3px ridge #b9a17c}.sigil{font:58px Georgia;color:#ffeaaa;text-shadow:0 0 12px #efaf48}.masthead small{font:9px monospace;letter-spacing:3px;color:#a99cbb}h1{font:bold 32px/1 Georgia;margin:4px 0;color:#eee0a3;text-shadow:2px 2px #000,0 -1px #fff}h1 em{color:#ba9ddd}.edition{margin-left:auto;text-align:right;letter-spacing:2px;color:#c8ba98;font:12px monospace}.edition b{font-size:9px;color:#8b7e97}.menubar{display:flex;align-items:center;gap:8px;padding:6px 16px;background:#22202b;border-block:1px solid #79707b;font:10px monospace}.menubar button{font-size:10px;padding:4px 9px}.menubar a{color:#e6c560;margin-left:auto}.menubar #connection{min-width:160px;color:#9fbfa3}.terminal{display:grid;grid-template-columns:170px minmax(300px,1fr) 270px;gap:12px;padding:14px;max-width:1920px;margin:auto;align-items:start}.panel{border:3px ridge #a99a82;background:linear-gradient(140deg,#2a2330,#15121c);box-shadow:3px 3px #0008;margin-bottom:12px;padding:10px}.panel h2{font:bold 10px monospace;letter-spacing:1px;margin:-10px -10px 10px;padding:7px 8px;color:#ffec9b;background:linear-gradient(90deg,#4d3459,#30253b);border-bottom:2px ridge #9f8d70}.panel h2 b{float:right}.panel p{font-size:11px;color:#a89bab;line-height:1.8}.worker-icon{font:58px Georgia;text-align:center;color:#d5ac54;background:radial-gradient(#544247,#14121c 70%)}.worker-name{display:block;text-align:center;font:16px monospace;color:#ffdc6b}.left-rail p{text-align:center}.readout{display:grid;gap:5px;background:#080b0c;border:2px inset #716672;padding:9px;font:10px monospace;color:#a6b3a7}.readout strong{color:#e3ca71;font-size:12px}.readout small{color:#6e8076}.left-rail canvas{width:100%;height:auto;image-rendering:pixelated;background:#080c11}.dpad{text-align:center}.dpad button{min-width:29px;padding:4px;margin:2px}.dispatch-order small{display:block;font-size:9px;line-height:1.6;color:#867b88;margin-top:6px}.dispatch-order button{width:100%;font-size:10px}.viewport-shell{border:5px ridge #b6a895;background:#08070d;box-shadow:5px 7px #000}.window-title{display:flex;gap:12px;align-items:center;padding:8px 10px;background:linear-gradient(90deg,#4c315b,#15162a);border-bottom:2px ridge #a99a82;color:#f6d871;font:12px monospace}.window-title span{color:#bcacc7;font-size:10px}.window-title i{margin-left:auto;color:#ccc}.viewport{position:relative;height:clamp(400px,calc(100vh - 260px),820px);min-height:400px;overflow:hidden;background:#161020}#mine-map{width:100%;height:100%;display:block;image-rendering:pixelated;cursor:crosshair;touch-action:none}.view-corners{pointer-events:none;position:absolute;inset:9px;border:1px solid #cdbd7e44;box-shadow:inset 0 0 30px #0008}#target-label{position:absolute;top:20px;left:20px;background:#090808b0;color:#ddd0a2;font:10px monospace;padding:5px;pointer-events:none}.coordinates{display:flex;justify-content:space-between;gap:8px;background:#14121d;color:#9e91a5;padding:8px;font:10px monospace;border-top:2px ridge #776b80}.coordinates b{font-weight:normal;color:#d1ba6a}.work-message{color:#e5cf8b;background:#231a28;padding:10px;font-size:11px;min-height:37px}.pile-panel{padding-bottom:0}#pile{height:220px;position:relative;overflow:auto;background:linear-gradient(#090a10,#23202a);border:2px inset #73687c;touch-action:none}.empty-pile{position:absolute;inset:70px 0 auto;text-align:center;color:#756d7b;line-height:2}.ore{position:absolute;width:32px;height:30px;padding:0;border:0;clip-path:polygon(20% 5%,73% 0,100% 37%,85% 88%,33% 100%,0 62%);background:conic-gradient(from 40deg,#fff5a2,#a48a17,#ebd54d,#79651c,#fff3a2);filter:drop-shadow(2px 3px 1px #000);cursor:grab;touch-action:none}.ore:focus-visible{filter:brightness(1.6)}.ore.selected{filter:brightness(1.7)}.pile-panel p{text-align:center;margin:10px 0}.pile-panel p b{color:#ead167}#cart{position:relative;height:146px;margin:3px 0 12px;touch-action:none}#cargo{position:absolute;left:22px;right:22px;top:3px;height:65px;z-index:2}#cargo .ore{width:24px;height:23px;cursor:default}.cart-body{position:absolute;inset:53px 11px 24px;background:repeating-linear-gradient(0deg,#4c3c37 0 12px,#221c20 12px 15px);border:4px ridge #a0968d;transform:perspective(160px) rotateX(-12deg);display:flex;align-items:center;justify-content:space-around;color:#f2d68b;box-shadow:inset 0 0 12px #000}.cart-body b{font:13px monospace;color:#ddd}.wheel{position:absolute;bottom:5px;width:29px;height:29px;border-radius:50%;border:6px ridge #a69c91;background:#1b1721;box-shadow:0 3px #000}.wheel.one{left:35px}.wheel.two{right:35px}#cart.over{background:#e2ce4e22;outline:2px dashed #f7e66e}#dispatch{width:100%;font-weight:bold;color:#fff1b4;background:linear-gradient(#706443,#42391d);border-color:#d1bf7c}.delivery{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:9px;font-size:11px}.delivery small{color:#9c8b9b;font-size:10px}.rave-panel button{width:100%;font-size:11px}.rave-panel p{font-size:10px;margin-bottom:0}footer{display:flex;justify-content:space-between;gap:12px;padding:8px 17px;border-top:2px ridge #7d6e82;color:#897d92;font:9px monospace}#drag-ore{position:fixed;z-index:1000;pointer-events:none;width:35px;height:32px;clip-path:polygon(20% 5%,73% 0,100% 37%,85% 88%,33% 100%,0 62%);background:conic-gradient(#fff6b0,#ac8a16,#fff080,#847011);filter:drop-shadow(3px 5px #000)}#transfer,#rave{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#100b1be8;z-index:10;color:#ffde7d;pointer-events:none}#transfer{box-shadow:inset 0 0 100px #b07732}#transfer small{font:10px monospace;letter-spacing:3px}#transfer h2{font:32px Georgia;margin-bottom:8px}#transfer b{font-size:11px;color:#ad99ba}#rave{background:repeating-conic-gradient(#412b5780 0 30deg,#0d425680 30deg 60deg);text-shadow:3px 3px #000}#rave span{font:100px Georgia;color:#dfdbff}#rave h2{font:50px Georgia;color:#ffed59}#rave p{color:white}body.shipping #cart{animation:depart .7s ease-in} @keyframes depart{to{transform:translateY(-18px);opacity:.25}}@media(max-width:1100px){.terminal{grid-template-columns:135px minmax(290px,1fr) 220px;gap:7px;padding:8px}.panel{padding:8px}.panel h2{margin:-8px -8px 8px}.coordinates{flex-wrap:wrap}.edition{display:none}.masthead{padding:6px 14px}#pile{height:190px}}@media(max-width:760px){.terminal{grid-template-columns:minmax(0,1fr) 190px}.left-rail{grid-column:1/-1;display:flex;gap:6px}.left-rail>.panel:first-child{display:none}.left-rail .panel{flex:1;min-width:0}.left-rail canvas{width:70px;float:left;margin-right:8px}.left-rail p{font-size:9px}.left-rail .dpad{display:flex;justify-content:center}.left-rail .dpad div{display:flex}.viewport{height:480px;min-height:0}.menubar{flex-wrap:wrap}.menubar>span:first-child{display:none}.menubar a{margin-left:0}.menubar #connection{min-width:0}.masthead h1{font-size:25px}.masthead small{font-size:7px;letter-spacing:1px}.sigil{font-size:38px}.window-title{flex-wrap:wrap}.right-rail{min-width:0}footer{flex-wrap:wrap}.coordinates b{display:none}.panel h2{font-size:9px}}@media(max-width:500px){.terminal{grid-template-columns:1fr}.left-rail{grid-row:2}.right-rail{display:grid;grid-template-columns:1fr 1fr;gap:6px}.right-rail .rave-panel{grid-column:1/-1}.viewport{height:420px}#pile{height:170px}.masthead{gap:8px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.pile-stack{position:relative;min-height:100%}
+@media(min-width:761px) and (max-height:900px){.masthead{padding:5px 16px}.masthead .sigil{font-size:40px}.masthead h1{font-size:27px}.masthead small{font-size:8px}.left-rail>.panel:first-child>p{display:none}.worker-icon{font-size:36px}.worker-name{font-size:13px}.readout{padding:6px;gap:3px}.left-rail canvas{display:block;width:104px;margin:auto}.left-rail p{margin:6px 0;line-height:1.6;font-size:10px}.dpad button{padding:2px;margin:1px;min-width:25px}.panel{margin-bottom:8px}.viewport{height:calc(100vh - 215px);min-height:360px}.dispatch-order p{font-size:10px}.dispatch-order small{font-size:8px}.right-rail #pile{height:175px}.right-rail .pile-panel p{font-size:10px;margin:6px 0}#cart{height:125px}.cart-body{top:40px}#cargo{height:53px}.rave-panel p{font-size:9px}}
+
+/* Inferno: cast metal, chains, embers and irregular instrument housings. */
+:root{color:#dbc0a0;background:#080405;--gold:#f7c754}body{background:linear-gradient(#080307d9,#160607d9),url('/Heaven-is-a-place-on-Earth/play/assets/hell-bg.png') center/cover fixed;min-height:100vh}body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:25;opacity:.15;background-image:radial-gradient(#000 35%,transparent 40%);background-size:3px 3px}.masthead{height:60px;padding:3px 25px;background:linear-gradient(#060406,#2b1012 50%,#0c0508);border-bottom:2px solid #77462c;gap:12px}.masthead .sigil{font-size:36px;color:#cc9b65;text-shadow:2px 2px #000}.masthead h1{font:bold 28px Georgia;color:#bc7442;letter-spacing:5px;text-shadow:1px 1px #f0bd76,3px 3px #000}.masthead h1 small{font:11px 'Malgun Gothic';letter-spacing:2px;margin-left:12px;color:#d2b38d}.masthead #connection{margin-left:auto;font-size:9px;color:#9d775e}.menubar{border:0;background:none;padding:0;gap:7px}.menubar button{width:39px;height:39px;border-radius:50%;font-size:19px;border:3px ridge #ad7954;background:radial-gradient(ellipse at 40% 20%,#92543b,#251016 65%,#080609);box-shadow:0 2px 5px #000;color:#f4c787;padding:0}.terminal{grid-template-columns:130px minmax(330px,1fr) 235px;gap:8px;padding:8px 16px;max-width:1800px;align-items:stretch}.left-rail,.right-rail{position:relative;padding-top:18px}.panel{position:relative;background:radial-gradient(ellipse at 30% 0,#674033,#241015 45%,#0a080b 90%);border:4px ridge #8d674d;border-radius:26px 12px 32px 14px;box-shadow:inset 0 0 0 2px #1b0b0f,inset 0 5px 12px #a15f3422,3px 4px 0 #000;margin-bottom:13px;padding:12px}.panel h2{margin:0 0 10px;border:0;background:#10090b;border-radius:40%;color:#dca773;letter-spacing:2px;text-align:center;padding:5px;font:11px 'Malgun Gothic'}.panel p{color:#a27f68;font-size:10px;line-height:1.5}.worker-panel{border-radius:55% 55% 24% 24%;text-align:center;padding-top:17px}.worker-icon{font-size:54px;color:#c1b29b;background:radial-gradient(#5d221b,#10090b 70%);text-shadow:3px 3px black}.worker-name{color:#e9af6e;font-size:13px}.worker-panel #manager{display:block;font:9px monospace;color:#9c795c;margin-top:7px}.navigator{border-radius:40px 22px 48px 30px;padding:8px 5px}.left-rail canvas{width:98px!important;height:98px;margin:auto;border-radius:50%;border:5px ridge #9b6d43;box-shadow:0 0 0 3px #140b10}.dpad{margin-top:8px}.dpad button{background:radial-gradient(ellipse at 50% 20%,#9d5b37,#2b1314 70%);border:3px ridge #9a6b48;border-radius:45%;width:27px;min-width:27px;height:27px;color:#e6b475;padding:0;margin:1px;font-size:10px}.dispatch-order{border-radius:22px 40px 35px 20px;padding:9px 6px}.dispatch-order p{font-size:9px;overflow-wrap:anywhere}.dispatch-order button{font-size:10px;background:#271012;border:2px ridge #9c6544;border-radius:50%;padding:9px 2px;color:#d8a77e}.viewport-shell{position:relative;border:0;background:none;box-shadow:none;padding:42px 52px 42px;min-width:0;align-self:start}.viewport-shell:before{content:'';position:absolute;inset:0;background:url('/Heaven-is-a-place-on-Earth/play/assets/hell-frame.svg') center/100% 100% no-repeat;z-index:3;pointer-events:none}.window-title{position:absolute;top:20px;left:80px;right:80px;background:#100709;border:1px inset #9b6749;padding:4px 10px;z-index:4;font-size:10px;color:#e4ad70;white-space:nowrap;overflow:hidden}.window-title span{color:#b1856c;font-size:9px}.window-title i{display:none}.viewport{height:calc(100vh - 195px);max-height:760px;min-height:355px;background:#19090d;border:2px inset #583426;border-radius:12px 12px 22px 22px;box-shadow:inset 0 0 30px #000;overflow:hidden}.coordinates{position:absolute;bottom:18px;left:85px;right:85px;border:1px inset #7b4a33;background:#150a0c;padding:4px 8px;font-size:9px;z-index:4;flex-wrap:nowrap;color:#b59777}.coordinates b{display:none}.work-message{position:absolute;bottom:43px;left:66px;right:66px;min-height:20px;background:#100709b0;color:#cca678;padding:3px 8px;font-size:10px;z-index:2}.view-corners{border:0;inset:0;box-shadow:inset 0 0 60px #0009}#target-label{top:12px;left:12px;background:#15080ab8;color:#dab68b;font-size:10px;padding:5px 8px}#mining-hud{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);width:min(310px,85%);background:linear-gradient(#1c0e12eb,#09080bee);border:3px ridge #ae7847;border-radius:20px 7px 20px 7px;padding:10px 14px;pointer-events:none;box-shadow:0 4px 12px #0009;color:#ffd38b}#mining-hud>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:8px}#ore-kind{font-size:12px}#hit-count{font:bold 25px 'Courier New';color:#ffe6ac;text-shadow:2px 2px black}.fracture-track{height:12px;background:#0c0809;border:2px inset #8e5739;margin:7px 0 4px}.fracture-track i{display:block;height:100%;background:repeating-linear-gradient(90deg,#ffb53b 0 8px,#b85120 8px 10px);width:0}#ore-left{font:10px monospace;color:#ba9472}#mining-hud.broken{border-color:#f4d267}#mining-hud.broken #hit-count{color:#fff58b}.pile-panel{border-radius:24px 38px 18px 48px;padding:12px 10px 6px}#pile{height:185px!important;border:3px inset #774e35;border-radius:15px 30px 36px 16px;background:radial-gradient(ellipse at bottom,#372417,#09070b 80%)}.empty-pile{font-size:10px;color:#76634e}.pile-panel p{margin:7px 0;text-align:center}.cart-panel{border-radius:40px 12px 45px 18px;background:radial-gradient(ellipse at 50% 0,#59352a,#150b10 65%)}#cart{height:133px;margin:0 0 6px;border-radius:16px}#cargo{left:15px;right:15px;top:5px;height:57px}.cart-body{inset:55px 5px 6px;transform:none;background:linear-gradient(90deg,#322019,#7b4b2a 25%,#341a17 48%,#744b2e 75%,#231519);border:5px ridge #bb8c52;border-radius:8px 8px 20px 20px;box-shadow:inset 0 0 0 3px #251117,inset 0 0 25px #000}.cart-body:before{content:'';position:absolute;top:-10px;left:-8px;right:-8px;height:13px;background:linear-gradient(#d0a46a,#3b241b);border:3px ridge #946d47;border-radius:7px}.cart-body>span{font-size:33px;color:#d4b47b;text-shadow:2px 2px #12090b}.cart-body b{color:#d7bb85}.wheel{display:none}#dispatch{border-radius:40% 40% 12px 12px;border:3px ridge #c38949;background:radial-gradient(ellipse at 50% 0,#aa582a,#391114 65%);color:#f5cc92;letter-spacing:3px;padding:10px}.delivery{font-size:10px;color:#c4a078}.delivery small{font-size:9px;color:#967056}.rave-panel{border-radius:35px 40px 15px 40px;padding:9px 12px}.rave-panel h2{display:none}.rave-panel button{border-radius:50%;background:radial-gradient(#622b57,#1c1026);border:3px ridge #927466;color:#dfb9ca;padding:8px}.rave-panel p{font-size:9px;text-align:center;color:#aa8295}#transfer{background:#16080bef;box-shadow:inset 0 0 90px #83351c}#transfer h2{font-size:25px}#rave{background:repeating-conic-gradient(#6b154780 0 30deg,#3c153e80 30deg 60deg)}
+@media(max-width:1150px){.terminal{grid-template-columns:110px minmax(300px,1fr) 205px;padding:6px 8px;gap:4px}.viewport-shell{padding:42px 39px}.window-title{left:57px;right:57px}.coordinates{left:60px;right:60px}.work-message{left:49px;right:49px}.panel{padding:9px}.left-rail canvas{width:85px!important;height:85px}.worker-icon{font-size:43px}.dpad button{width:24px;min-width:24px;height:24px}.masthead h1{font-size:23px}.masthead h1 small{display:none}.cart-body b{font-size:11px}.right-rail .panel h2{font-size:10px}.viewport{min-height:355px}#mining-hud{width:85%;padding:8px 10px}}
+@media(max-height:750px){.masthead{height:48px}.terminal{padding-top:2px}.left-rail,.right-rail{padding-top:9px}.panel{margin-bottom:8px}.viewport{height:calc(100vh - 165px);min-height:330px}.viewport-shell{padding-top:40px;padding-bottom:35px}.coordinates{bottom:14px}#pile{height:136px!important}.worker-icon{font-size:34px}.worker-panel{padding-top:12px}.left-rail canvas{width:80px!important;height:80px}#cart{height:112px}.cart-body{top:43px}#cargo{height:45px}.masthead .sigil{font-size:28px}.menubar button{width:32px;height:32px}.panel h2{margin-bottom:6px}#mining-hud{bottom:35px}}
+
+@media(max-width:1150px){#mining-hud{width:min(310px,85%)}}
+/* Generated bitmap bezel; the interactive canvas and controls remain HTML/canvas. */
+.viewport-shell:before{background-image:url('/Heaven-is-a-place-on-Earth/play/assets/hell-frame-imagegen-v1.png');background-size:100% 100%}
+.viewport-shell{padding:96px 8.6% 86px}.viewport{height:calc(100vh - 280px);min-height:330px;border:0;border-radius:0}.window-title{top:112px;left:11%;right:11%;border:0;background:#100709aa;padding:5px 8px;font-size:11px}.coordinates{bottom:105px;left:11%;right:11%;background:#10070999;border:0}.work-message{display:none}.view-corners{box-shadow:inset 0 0 70px #000b}#mining-hud{bottom:49px}.panel{border-color:#62402f;box-shadow:inset 0 0 22px #000,3px 4px #000;background:radial-gradient(ellipse at 30% 0,#3a211d,#100a0e 70%)}
+@media(max-width:1150px){.viewport-shell{padding:78px 8.6% 70px}.window-title{top:94px;left:11%;right:11%}.coordinates{bottom:85px;left:11%;right:11%}.viewport{height:calc(100vh - 240px);min-height:310px}}
+@media(max-height:750px){.viewport-shell{padding-top:70px;padding-bottom:65px}.window-title{top:85px}.viewport{height:calc(100vh - 210px);min-height:300px}.coordinates{bottom:80px}#mining-hud{bottom:40px}}
+/* Complete bitmap UI skin, from imagegen artwork. */
+.window-title,.coordinates{pointer-events:none}.masthead{height:76px;background:none;border:0;padding:0 22px;gap:0}.masthead .sigil{display:none}.masthead h1{width:390px;height:76px;display:flex;align-items:center;justify-content:center;padding:5px 30px 0 80px;background:url('/Heaven-is-a-place-on-Earth/play/assets/hell-banner-imagegen-v1.png') center/100% 100%;font:bold 26px Georgia;letter-spacing:3px;color:#e4bd8b;text-shadow:2px 2px black}.masthead h1 small{display:none}.menubar{gap:2px}.menubar button{width:65px;height:43px;padding:4px 0 0 10px;background:url('/Heaven-is-a-place-on-Earth/play/assets/hell-banner-imagegen-v1.png') center/100% 100%;border:0;box-shadow:none;border-radius:0;color:#eec58d}.terminal{grid-template-columns:170px minmax(350px,1fr) 270px;padding:0 12px;gap:0}.left-rail,.right-rail{background:url('/Heaven-is-a-place-on-Earth/play/assets/hell-panel-imagegen-v1.png') center/100% 100% no-repeat;border:0;min-height:calc(100vh - 88px);padding:85px 28px 75px}.left-rail{padding-left:25px;padding-right:25px}.panel,.worker-panel,.navigator,.dispatch-order,.pile-panel,.cart-panel,.rave-panel{border:0;border-radius:0;box-shadow:none;background:none;padding:0;margin:0 0 13px}.panel h2{background:none;border:0;color:#deb280;font-size:11px;padding:5px 0;margin:0 0 5px;text-shadow:2px 2px #000;letter-spacing:2px}.worker-icon{display:none}.worker-panel{padding-top:0;margin-bottom:22px}.worker-name{font-size:15px}.worker-panel #manager{font-size:10px}.left-rail canvas{border:0;box-shadow:none;width:105px!important;height:105px;border-radius:50%}.dpad button{background:url('/Heaven-is-a-place-on-Earth/play/assets/hell-banner-imagegen-v1.png') center/100% 100%;border:0;box-shadow:none;border-radius:0;width:34px;min-width:34px;height:30px;padding-left:4px;color:#f0bd77}.dispatch-order button,.rave-panel button,#dispatch{background:url('/Heaven-is-a-place-on-Earth/play/assets/hell-banner-imagegen-v1.png') center/100% 100%;border:0;box-shadow:none;border-radius:0;color:#e5b985;min-height:47px;padding:14px 12px 13px 25px;font-size:11px;letter-spacing:1px}.dispatch-order button{font-size:10px;padding-left:15px}.dispatch-order p{font-size:9px;color:#a78870}.right-rail #pile{height:170px!important;border:0;border-radius:0;background:#0a06074d;box-shadow:none;overflow:auto}.pile-panel p{font-size:9px;margin:4px}.cart-panel{margin-top:14px}#cart{height:150px;margin:0;background:url('/Heaven-is-a-place-on-Earth/play/assets/hell-offering-imagegen-v1.png') center/100% 100% no-repeat;border:0;border-radius:0;isolation:isolate}#cargo{left:20px;right:20px;top:7px;height:45px;z-index:3}.cart-body{background:none;border:0;box-shadow:none;transform:none;inset:auto 0 3px;height:23px;display:flex;justify-content:center;z-index:4}.cart-body:before,.cart-body>span{display:none}.cart-body b{font:bold 12px 'Courier New';background:#0c070ad9;color:#ecc48b;padding:3px 8px}.delivery{font-size:9px;margin:2px 0}.delivery small{font-size:8px}.rave-panel{margin-top:14px}.rave-panel p{font-size:9px}.rave-panel button{min-height:45px}.viewport-shell{padding-top:83px;padding-bottom:76px}.viewport{height:calc(100vh - 265px)}.window-title{top:102px}.coordinates{bottom:93px}#mining-hud{width:min(380px,92%);border:0;border-radius:0;box-shadow:none;background:url('/Heaven-is-a-place-on-Earth/play/assets/hell-banner-imagegen-v1.png') center/100% 100%;padding:25px 47px 23px 76px;bottom:35px}#hit-count{font-size:22px}#ore-kind{font-size:11px}.fracture-track{height:10px;margin:5px 0 2px}.broken#mining-hud{filter:brightness(1.25)}
+@media(max-width:1150px){.terminal{grid-template-columns:135px minmax(320px,1fr) 225px;padding:0 5px}.left-rail,.right-rail{padding-left:22px;padding-right:22px}.left-rail canvas{width:88px!important;height:88px}.dpad button{width:27px;min-width:27px;height:27px}.right-rail #pile{height:140px!important}.masthead{padding-left:10px;padding-right:12px}.masthead h1{width:330px;font-size:23px}.masthead #connection{font-size:8px}.menubar button{width:54px;height:39px}.viewport{height:calc(100vh - 240px)}.viewport-shell{padding-top:75px;padding-bottom:65px}.window-title{top:94px}.coordinates{bottom:83px}#mining-hud{width:min(350px,95%);padding:22px 40px 20px 65px}#hit-count{font-size:20px}#ore-kind{font-size:10px}#cart{height:132px}}
+@media(max-height:750px){.masthead{height:59px}.masthead h1{height:59px;width:310px;font-size:22px}.left-rail,.right-rail{min-height:calc(100vh - 65px);padding-top:66px;padding-bottom:48px}.panel{margin-bottom:7px}.worker-panel{margin-bottom:13px}.left-rail canvas{width:77px!important;height:77px}.right-rail #pile{height:105px!important}.panel h2{font-size:10px;padding:2px;margin-bottom:3px}#cart{height:112px}#cargo{top:2px;height:35px}#dispatch,.rave-panel button{min-height:37px;font-size:10px;padding-top:11px;padding-bottom:10px}.rave-panel{margin-top:9px}.cart-panel{margin-top:7px}.delivery{font-size:8px}.delivery small{display:none}.viewport{height:calc(100vh - 215px);min-height:300px}.viewport-shell{padding-top:68px;padding-bottom:59px}.window-title{top:84px}.coordinates{bottom:76px}#mining-hud{bottom:27px}.worker-name{font-size:12px}.dispatch-order button{min-height:38px;font-size:9px}.dpad{margin-top:3px}}
+
+/* Keep the generated 1:3 housings proportional at desktop and laptop sizes. */
+body{background:linear-gradient(#24070608,#24070624),url('/Heaven-is-a-place-on-Earth/play/assets/hell-propaganda-imagegen-v1.png') center/cover fixed no-repeat}
+.terminal{--rail-size:clamp(190px,calc((100vh - 88px)/3),270px);grid-template-columns:var(--rail-size) minmax(320px,1fr) var(--rail-size)}
+.left-rail,.right-rail{height:calc(var(--rail-size)*3);min-height:0;align-self:start;background-size:contain;padding-left:calc(var(--rail-size)*.12);padding-right:calc(var(--rail-size)*.12)}
+.left-rail{text-align:center}.left-rail canvas{width:115px!important;height:115px}.left-rail .dpad{display:block}.left-rail .dpad div{display:block}.dispatch-order p{min-height:28px}.masthead #connection{color:#ffe4a1;text-shadow:1px 1px 3px #000}
+#target-label,.view-corners{pointer-events:none}
+@media(max-height:750px){.terminal{--rail-size:clamp(190px,calc((100vh - 65px)/3),228px)}.left-rail canvas{width:98px!important;height:98px}}
+
+/* An issued transfer order over the existing generated inferno artwork. */
+#transfer{background:linear-gradient(90deg,#150304aa,#28050055),url('/Heaven-is-a-place-on-Earth/play/assets/hell-destination-imagegen-v1.png') center 58%/cover;box-shadow:inset 0 0 80px #000;overflow:hidden}#transfer .transfer-order{position:relative;width:min(420px,84%);padding:30px 22px 24px;background:#ffdf9ce8;color:#651d10;border:6px double #9b3019;box-shadow:8px 10px #130402a8;text-shadow:none}#transfer small{font:bold 10px 'Malgun Gothic';letter-spacing:2px;color:#732511}#transfer h2{font:bold clamp(30px,4vw,52px) Batang,serif;letter-spacing:7px;color:#861c10;margin:30px 0 13px}#transfer .transfer-seal{position:absolute;right:12px;top:30px;border:3px solid #ab2116;color:#ab2116;padding:5px;font:bold 14px Batang;writing-mode:vertical-rl}#transfer-destination{font:bold 13px/1.7 'Malgun Gothic';color:#502015}.transfer-track{margin:22px 0 10px;height:9px;background:#7b3b2433;border:1px solid #9c4729}.transfer-track i{display:block;height:100%;background:#922516}#transfer #transfer-countdown{color:#8b2012;font:bold 18px 'Courier New'}#storage-meter{margin:3px 0 6px;color:#ffe0a1;font:10px 'Malgun Gothic'}#storage-meter>span{display:flex;justify-content:space-between;gap:4px}#storage-meter>div{height:6px;margin-top:5px;background:#1a0606;border:1px solid #85512b}#storage-fill{display:block;height:100%;background:#dbad3f}#storage-meter.full{color:#ff9d72}#storage-meter.full #storage-fill{background:#fb4c26}#storage-warning{position:absolute;top:48px;left:50%;transform:translateX(-50%);width:min(420px,92%);padding:12px 15px;background:#721c0ff2;border:3px double #ffbb65;color:#fff1be;font:bold 14px/1.5 'Malgun Gothic';text-align:center;z-index:9;pointer-events:none;box-shadow:0 4px 18px #000}
+
+/* Compact Y2K system warning: real sulfur counts, not ambiguous slots. */
+#storage-warning{top:30px;width:min(455px,92%);padding:4px;background:#c4c4cc;color:#171322;border:3px outset #f4f4f8;box-shadow:5px 6px #08030bb3;text-align:left;font:12px/1.5 Arial,"Malgun Gothic",sans-serif;pointer-events:none}.storage-titlebar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 7px;background:linear-gradient(90deg,#4c1037,#9d3744);color:white;font:bold 11px "Malgun Gothic"}.storage-titlebar>span{font:bold 12px 'Courier New'}.storage-error-body{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;padding:13px 10px 8px}.storage-error-icon{display:grid;place-items:center;width:36px;height:34px;background:#fff237;color:#16111b;border:2px outset #fffba5;box-shadow:2px 2px #777;font:bold 30px/1 Georgia}.storage-error-body strong{font:bold 13px/1.5 "Malgun Gothic";color:#351226}.storage-readout{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 4px}.storage-readout>span{padding:3px 7px;background:#eaeaf0;border:2px inset white;font-size:11px;color:#292332}.storage-readout b{color:#831331;margin-left:5px;font:bold 12px 'Courier New'}.storage-error-body p{margin:0;color:#39303c;font-size:11px}.storage-remedy{margin:0 7px 6px;padding:6px 7px;background:#fffed6;border:1px solid #9e9a83;color:#332330;font-size:11px}.storage-remedy b{color:#7d1834}@media(max-height:700px){#storage-warning{top:14px}.storage-error-body{padding:8px;gap:7px}.storage-error-body strong{font-size:12px}}
+
+
+
+
+
+/* Original popstar portraits drift in the mine; storage owns the right rail. */
+.right-rail{display:flex;flex-direction:column}.right-rail .pile-panel{display:flex;flex-direction:column;flex:1;min-height:0;margin-bottom:0}.right-rail #pile{flex:1;height:auto!important;min-height:180px;overflow:hidden}.right-rail .cart-panel{flex:none;margin-bottom:0}.pile-stack{height:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));align-items:center;gap:1px;padding:3px}#pile .ore{position:relative;width:100%;height:auto;aspect-ratio:1.1;max-height:100%}.masthead{justify-content:flex-end}.masthead #connection{margin-left:auto}
+#popstars{position:absolute;inset:0;pointer-events:none;z-index:8}.floating-popstar{position:absolute;top:calc(8% + var(--slot)*12%);left:calc(3% + var(--slot)*18%);width:58px;padding:0;border:0;background:none;pointer-events:auto;animation:star-drift 9s ease-in-out infinite alternate;animation-delay:calc(var(--slot)*-2s);filter:saturate(.65);opacity:.78}.floating-popstar img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px ridge #d48cbb;box-shadow:0 0 12px #d52cff88}.floating-popstar span{display:block;background:#210b29e8;color:#fff67c;font:bold 11px monospace;border:1px solid #b778bc}.floating-popstar.affordable{opacity:1;filter:saturate(1.4)}.floating-popstar:hover,.floating-popstar:focus-visible{animation-play-state:paused;filter:brightness(1.3)}@keyframes star-drift{from{transform:translate(0,0)}to{transform:translate(25px,35px)}}@media(max-height:750px){.floating-popstar{width:44px}.right-rail #pile{min-height:180px}}
+/* Generated pixel mineral shared by stock, cargo, drag ghost and guide. */
+.ore,#drag-ore{background:transparent url('/Heaven-is-a-place-on-Earth/play/assets/sulfur-pixel-v1.png') center/contain no-repeat;clip-path:none;image-rendering:pixelated;filter:drop-shadow(1px 2px 0 #0009)}.ore:hover{filter:brightness(1.35) drop-shadow(1px 1px #000)}
+#storage-warning{background:#a5afa8;border-color:#d3dbd5;box-shadow:4px 5px #000a;color:#18241d}.storage-titlebar{background:linear-gradient(#52645a,#1e3025);color:#e3eddd}.storage-error-icon{background:#c3d2b9;border-color:#e4ecdc;color:#233b2b}.storage-error-body strong{color:#1a3323}.storage-readout>span{background:#c7d0c8;color:#24372a}.storage-readout b{color:#314c30}.storage-error-body p{color:#2d4032}.storage-remedy{background:#d2d9c9;border-color:#7b8b7d;color:#263b2b}.storage-remedy b{color:#243e28}
+
+/* Brief, catchable square portrait visits; no permanent faces or chrome badges. */
+.floating-popstar,.floating-popstar.affordable{width:68px;animation:none;opacity:1;filter:none;line-height:0;transform:none}.floating-popstar img{width:100%;aspect-ratio:1;border:0;border-radius:0;box-shadow:2px 3px 0 #0008;image-rendering:pixelated}.floating-popstar:hover,.floating-popstar:focus-visible{filter:brightness(1.15);animation:none}@media(max-height:750px){.floating-popstar{width:56px}}
+
+#deposit-facts{font:10px/1.7 "Malgun Gothic";color:#d7bc82;padding:5px 0;border-block:1px solid #5e3e25;margin-top:8px}
+
+/* Portraits hang in a compact formal gallery after being caught. */
+.patron-wall{margin:8px 0 0;padding:6px 0;border-top:1px solid #8d7854}.patron-wall h2{font:10px 'Malgun Gothic';color:#d9cbab;display:flex;justify-content:space-between;margin:0 0 6px}#patron-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.patron-frame{aspect-ratio:.76;position:relative;background:#171715;border:4px ridge #8d8b74;box-shadow:1px 2px #000;display:flex;align-items:center;justify-content:center;color:#5e625c}.patron-frame img{position:absolute;inset:0 0 12px;width:100%;height:calc(100% - 12px);object-fit:cover;image-rendering:pixelated}.patron-frame span{position:absolute;bottom:0;left:0;right:0;background:#171715;font:8px 'Courier New';text-align:center}.patron-frame.collected{border-color:#cfbe90}.patron-frame.collected span{color:#eee0a2}
+#patron-offer{position:absolute;z-index:9;left:50%;bottom:110px;transform:translateX(-50%);width:min(320px,85%);padding:12px;background:#1c221deF;border:4px ridge #aab9a8;text-align:center;box-shadow:5px 6px #0009}#patron-offer>strong{display:block;font:bold 24px Batang;color:#dce6ce}#patron-offer small{font:13px Batang;display:block;letter-spacing:5px;margin:4px}#patron-donate{width:100%;padding:13px;margin:8px 0;background:linear-gradient(#a4b8a5,#40584a 48%,#1c3023 50%,#526b50);border:3px outset #d4e0ca;color:#fff5bc;font:bold 20px 'Malgun Gothic';text-align:center}#patron-shortage{font:11px 'Malgun Gothic';color:#e3cf9b}#rave h2{margin:4px;font:bold 40px Batang}#rave>small{font:22px Batang;letter-spacing:8px;color:#fff3b7}
+#transfer{background:#060c09e8;box-shadow:inset 0 0 60px #000}#transfer .transfer-order{width:min(480px,94%);padding:60px 50px 48px;background:#080e0b url('/Heaven-is-a-place-on-Earth/play/assets/hell-chrome-guide-v1.png') center/100% 100% no-repeat;color:#cddccc;border:0;box-shadow:5px 8px 22px #000}#transfer small{color:#aabca8;font:10px 'Malgun Gothic';letter-spacing:2px}#transfer .transfer-seal{position:static;display:block;writing-mode:horizontal-tb;border:0;border-block:1px solid #657568;padding:7px 0;margin-top:18px;font:12px 'Courier New';letter-spacing:5px;color:#92a18f}#transfer h2{font:bold 32px Batang;color:#e2e9d9;letter-spacing:5px;margin:15px 0;text-shadow:2px 3px #000}#transfer-destination{color:#c7d4bc;font-size:12px}.transfer-track{background:#0d1811;border:2px inset #788c7a}#transfer-progress{background:linear-gradient(90deg,#6b826e,#d7e3c4)!important}#transfer #transfer-countdown{color:#bcccac}
+@media(max-height:750px){.patron-wall{margin-top:4px;padding-top:4px}#patron-gallery{gap:4px}.patron-frame{border-width:3px;aspect-ratio:.9}.patron-wall h2{margin-bottom:4px}#patron-offer{bottom:90px;padding:8px}#patron-offer>strong{font-size:21px}#patron-donate{padding:10px;font-size:18px}#transfer .transfer-order{padding:45px 34px 36px}}
+
+/* Shrine above the viewport */
+.patron-wall{position:fixed;z-index:12;top:5px;left:50%;transform:translateX(-50%);margin:0;padding:0;border:0;pointer-events:none}
+.patron-wall h2{position:absolute;right:calc(100% + 7px);top:12px;display:block;white-space:nowrap;text-align:center;padding:4px 8px;background:#100d0de8;border:2px ridge #96836b;color:#f4deb4;font:bold 12px 'Malgun Gothic'}
+#patron-count{display:block;color:#ffe386;font: bold 12px monospace}
+#patron-gallery{display:flex;flex-wrap:nowrap;gap:clamp(5px,1vh,12px)}
+#patron-gallery .patron-frame{width:clamp(53px,9vh,92px);aspect-ratio:.81;background:radial-gradient(ellipse,#383333,#090808);border:5px ridge #948876;box-shadow:0 3px 6px #000,0 0 0 2px #1a0f08,inset 0 0 10px #000}
+#patron-gallery .patron-frame.collected{border-color:#ebc071;box-shadow:0 3px 7px #000,0 0 0 2px #452810}
+#patron-gallery .patron-frame span{font:bold 11px/14px monospace;color:#b5ae9f;background:#14100f}
+#patron-gallery .collected span{color:#ffe096}
+#patron-gallery .patron-frame img{height:calc(100% - 14px)}
+#storage-warning{top:42px;width:max-content;padding:7px 18px;text-align:center;font:bold 15px/1.4 'Malgun Gothic';background:linear-gradient(#fff,#cbd1d4 45%,#91999f 50%,#e4e7ea);color:#550d06;border:2px outset #dedede;border-radius:5px;text-shadow:0 1px #fff}
+#storage-warning strong:before{content:'⚠ ';color:#851700}
+.right-rail #dispatch{
+ display:flex;align-items:center;justify-content:center;gap:9px;position:relative;
+ width:108%;margin:7px -4%;padding:0;min-height:clamp(48px,7.2vh,74px);
+ border:3px ridge #edf2f7;border-radius:11px 11px 23px 23px;
+ background:linear-gradient(105deg,#41434a44,transparent 24%,#ffffff61 36%,transparent 52%,#32384944),linear-gradient(#535760,#f8ffff 10%,#c8cfd9 35%,#f8fcff 47%,#929ba7 50%,#c2cad1 74%,white 90%,#484b54);
+ box-shadow:0 0 0 2px #100f13,0 4px 6px black,inset 0 0 0 2px #535863,0 0 16px #ff9b41;
+ color:#580900;font:1000 clamp(21px,3.2vh,34px)/1 'Malgun Gothic';letter-spacing:.11em;text-shadow:0 1px white,1px 1px white;
+}
+#dispatch span{color:#951800}
+.right-rail #dispatch:disabled{opacity:1;filter:none;color:#40444c;box-shadow:0 0 0 2px #121318,0 4px 6px black,inset 0 0 0 2px #535863}
+#dispatch:disabled span{color:#575a62}
+#dispatch:before,#dispatch:after{content:'';position:absolute;top:40%;left:7%;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 28%,white,#ff3500 32%,#710300 72%);box-shadow:0 0 0 2px #442012,0 0 9px red}
+#dispatch:after{left:auto;right:7%}
+#dispatch:disabled:before,#dispatch:disabled:after{filter:grayscale(1);box-shadow:0 0 0 1px #252528}
+.right-rail #dispatch:enabled:hover{filter:brightness(1.14)}
+.right-rail #dispatch:enabled:active{transform:translateY(2px);filter:brightness(.9)}
+
+#work-leaflet.hell{width:min(1000px,97vw);height:fit-content;padding:44px min(5vw,60px)}
+#work-leaflet .guide-menu{display:none}
+#work-leaflet .guide-poster{margin-bottom:10px;padding:12px 70px}
+#work-leaflet .guide-mission{padding:9px 10px;margin-bottom:10px}
+#work-leaflet .guide-mission p{margin:0;text-align:center;font-size:clamp(10px,1.04vw,12.5px)}
+#work-leaflet .mission-command{background:#1b0305;border:1px inset #783137;margin-top:8px;padding:7px}
+#work-leaflet .mission-command strong{color:#ff4949;text-shadow:1px 1px #000,0 0 8px #e30d1555;font:bold clamp(13px,1.3vw,16px)/1.4 'Malgun Gothic';letter-spacing:0}
+
+
+#work-leaflet .guide-step h3{display:flex;align-items:center;padding:5px 14px}
+#work-leaflet .step-art{margin:0;height:44px}
+#work-leaflet .guide-step p{grid-column:1/-1;text-align:center;margin:9px 5px;font-size:clamp(12px,1.15vw,14px)}
+@media(max-height:720px){
+ #work-leaflet.hell{padding-block:30px}
+ #work-leaflet .guide-scroll{padding:8px}
+ #work-leaflet .guide-step p{margin:6px 3px}
+ #work-leaflet .guide-poster{padding-block:8px}
+}
+
+.viewport #rave{z-index:45;pointer-events:auto;background:transparent;padding:0;overflow:hidden;cursor:crosshair;touch-action:none;user-select:none}
+#ritual{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+
+
+
+
+
+
+/* The chrome proscenium opens only while the five portraits perform. */
+#awakening{display:none}
+body.in-service{overflow:hidden}
+.in-service :is(.left-rail,.right-rail,.coordinates,#connection,#reset,footer,#mine-map,.patron-wall,#target-label,#mining-hud,.window-title,.view-corners){visibility:hidden}
+.in-service .masthead{position:fixed;top:2vh;right:1vw;z-index:60;pointer-events:none}
+.in-service #mute{pointer-events:auto}
+.in-service .terminal{display:block;padding:0;margin:auto;width:min(100vw,165vh);height:100vh;position:relative}
+.in-service .terminal>aside{display:none}
+.in-service .viewport-shell{position:absolute;inset:0;height:100vh;padding:0;border:0;box-shadow:none;background:none;filter:none}
+.in-service .viewport-shell:before{filter:saturate(1.35) brightness(1.1) drop-shadow(0 0 9px #2a0c98);pointer-events:none}
+.in-service .viewport{position:absolute;inset:12% 9% 9%;height:auto;min-height:0;background:none;box-shadow:none;border:0}
+.in-service #awakening{display:block;position:fixed;inset:0;z-index:52;text-align:center;pointer-events:none}
+#awakening h1{position:absolute;top:2vh;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap;filter:drop-shadow(0 3px 1px black) drop-shadow(0 0 8px #550291)}
+#awakening h1 b{display:block;font:1000 italic min(5.5vh,5vw)/1.25 Batang,serif;letter-spacing:.09em;background:linear-gradient(white 18%,#fffbbd 36%,#ffbc15 50%,#9a4004 53%,#ffe143 64%,#ffffee 80%);background-clip:text;color:transparent;-webkit-text-stroke:.6px #ffffae}
+#awakening h1 small{display:block;font:900 min(2.35vh,2.5vw)/1.2 Batang,serif;letter-spacing:.58em;padding-left:.58em;color:#e7fcff;text-shadow:0 2px #34007f,0 0 6px #00caff}
+#choir{position:absolute;bottom:1.4vh;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1.6vh}
+#choir button{pointer-events:auto;width:min(11vh,13vw);height:min(11vh,13vw);padding:.6vh;border:2px outset #eadbff;border-radius:50%;background:linear-gradient(145deg,#08052a,#d5e9ff 24%,#57499c 32%,#09021a 51%,#aaa1ff 78%,#0e0019);box-shadow:0 0 0 3px #070116,0 0 13px var(--aura);transition:transform .12s}
+#choir button img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px inset #ddcfff}
+#choir button:is(:hover,:focus-visible,[aria-pressed=true]){transform:translateY(-1.5vh) scale(1.1);box-shadow:0 0 0 3px var(--aura),0 0 25px var(--aura)}
+#patron-offer>strong small{display:block;font-size:15px;letter-spacing:3px}
+
+#patron-gallery button.patron-frame{padding:0;opacity:1;filter:none;pointer-events:none}
+#patron-gallery button.patron-frame:enabled{pointer-events:auto;cursor:pointer}
+#patron-gallery button.patron-frame:enabled span{font:bold 10px/14px Gulim;color:#ffff91;background:#65004d}
+#patron-gallery button.patron-frame:enabled:is(:hover,:focus-visible){border-color:#fff9ad;box-shadow:0 0 12px #ff1bae;transform:translateY(4px)}
+
+/* Incoming PRO strike. Leave the reticle and inventory clickable. */
+#whip-screen,#whip-notice{position:fixed;z-index:100;pointer-events:none}
+#whip-screen{inset:0;opacity:0;overflow:hidden;box-shadow:inset 0 0 13vmin 2vmin #f10900ac}
+#whip-cut{position:absolute;top:12%;right:17%;width:67vw;height:6vmin;rotate:-24deg;transform-origin:right;opacity:0;
+ background:linear-gradient(#af0000 24%,#ff2810 38%,#fffad3 50%,#ff4317 60%,#950000 77%);
+ clip-path:polygon(0 82%,32% 40%,26% 35%,100% 0,68% 41%,76% 39%,32% 100%,42% 70%)}
+#whip-notice{inset:23% 18% auto auto;transform:rotate(-5deg) scale(.68);transform-origin:80% 40%;text-align:center;isolation:isolate;
+ filter:drop-shadow(4px 6px 0 #18000a) drop-shadow(0 0 6px #ff2700)}
+#whip-notice::before{content:'';position:absolute;inset:-25% -19%;z-index:-1;
+ background:repeating-linear-gradient(0deg,#21000744 0 1px,transparent 1px 3px),radial-gradient(ellipse,#170009 20%,#ab0011 52%,#ff5800 75%);
+ clip-path:polygon(0 55%,17% 44%,4% 16%,30% 30%,24% 1%,44% 21%,55% 0,58% 22%,87% 3%,76% 29%,100% 20%,87% 49%,100% 59%,75% 65%,89% 90%,64% 78%,56% 100%,42% 80%,15% 98%,26% 72%,1% 80%,14% 60%)}
+#whip-notice strong{display:block;font:italic 1000 clamp(52px,7.4vw,118px)/1 Impact,'Arial Black',sans-serif;letter-spacing:-.045em;
+ color:#fff68b;-webkit-text-stroke:2px #210008;text-shadow:2px 3px #ff4813,4px 6px #210008}
+#whip-notice #whip-order{display:block;width:max-content;margin:4px auto 3px;padding:3px .45em;white-space:nowrap;
+ background:linear-gradient(#fff88c,#ffbc00);color:#560007;border:2px solid #230008;box-shadow:3px 3px #260008;
+ font:1000 clamp(19px,1.9vw,32px)/1.15 'Malgun Gothic',sans-serif;letter-spacing:-.065em}
+#whip-notice #whip-effect{display:inline-block;background:#170408;color:white;padding:2px 10px;font:bold clamp(15px,1.45vw,24px) Gulim}
+#whip-notice #whip-count{display:block;color:#fff9c0;font:bold 14px Gulim;text-shadow:1px 1px 2px black}
+
+#pit-exhortation{
+ position:absolute;top:24%;left:8%;z-index:6;pointer-events:none;user-select:none;
+ font:italic 1000 clamp(17px,1.65vw,30px)/1.25 "Malgun Gothic",sans-serif;
+ color:#ffef93;letter-spacing:-.055em;white-space:nowrap;
+ text-shadow:-1px -1px #230404,1px -1px #230404,-1px 1px #230404,2px 2px #bc1800,4px 4px #230404,0 0 12px #e41400;
+}
+
+.left-rail .worker-panel #manager,.left-rail .dispatch-order{
+ width:64%;margin-inline:auto;min-width:0;text-align:center;
+}
+.left-rail .worker-panel #manager,#order span{
+ display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.left-rail .dispatch-order{padding:0;flex:none;font:12px/1.45 Gulim,'굴림',sans-serif}
+.left-rail #deposit-facts{margin:4px auto 0;padding:5px 0;color:#ffe8a9;font:inherit;line-height:1.6;border-color:#97522e}
+#deposit-facts span{display:block;white-space:nowrap}
+.left-rail #order{min-height:0;margin:7px 0;color:#e2b498;font:inherit;word-break:keep-all;overflow-wrap:anywhere;white-space:normal}
+#order span{color:#db926e}
+#under-rank{margin:13px auto 0;color:#ffe3ad;background:radial-gradient(ellipse,#74141399,transparent 70%);text-shadow:1px 2px #180300}
+#under-rank>b{display:block;letter-spacing:2px}
+#under-rank>b::before,#under-rank>b::after{content:"✦";color:#dc7753;margin:0 5px}
+#lite-rank{display:block;font:bold 25px/1.35 Georgia,Gulim;color:#ffdb6f;text-shadow:0 0 9px #ff3b07,2px 2px #120000}
+#under-rank span{display:block;font-size:11px}
+#lite-total{color:#fff9db}
+@media(max-height:820px){
+ .left-rail .dispatch-order{font-size:11px}
+ #under-rank{margin-top:7px}
+ .left-rail #order{margin:4px 0}
+ #lite-rank{font-size:21px}
+}
+@media(max-height:800px){
+ .left-rail .worker-panel{margin-bottom:4px}
+ .left-rail .navigator h2{margin:3px 0}
+ .left-rail #minimap{width:77px!important;height:77px}
+ .left-rail #deposit-facts{margin-top:0;padding:2px 0}
+}
+
+/* The five portraits share the same source and order as the altar. */
+#patron-offer{
+ top:51%;bottom:auto;left:50%;transform:translate(-50%,-50%);
+ width:min(540px,90%,67vh);aspect-ratio:1.48;box-sizing:border-box;
+ padding:0;border:0;background:url('/Heaven-is-a-place-on-Earth/play/assets/hell-chrome-guide-v1.png') center/100% 100% no-repeat;
+ box-shadow:none;filter:drop-shadow(0 10px 13px #000e);isolation:isolate;
+ container-type:inline-size;z-index:16;
+}
+#patron-offer[hidden]{display:none!important}
+#patron-offer::before{content:'';position:absolute;z-index:-1;inset:9% 7% 10%;border-radius:22%;
+ background:linear-gradient(#070209b0,#50001655 46%,#060006b5),url('/Heaven-is-a-place-on-Earth/play/assets/hell-eclipse.jpg') center/cover;
+ mask-image:radial-gradient(ellipse,#000 20%,#000c 52%,transparent 74%)}
+#patron-offer>strong{position:absolute;inset:12% 0 auto;color:#fff1c1;font:900 5.6cqw/1.1 Batang,serif;letter-spacing:.06em;text-shadow:0 2px #750018,0 0 11px #ff1437}
+#patron-offer>strong small{margin:1cqw 0 0;font:bold 2.55cqw/1 Batang,serif;color:#fca3a9;letter-spacing:.4em}
+#offer-stars{position:absolute;inset:32% 11% auto;display:flex;justify-content:center;align-items:center;gap:1.3cqw}
+#offer-stars img{width:13cqw;height:15cqw;object-fit:cover;object-position:center top;box-sizing:border-box;background:#210d13;border:.85cqw ridge #f8cb7c;box-shadow:0 0 0 .32cqw #230006,0 0 2cqw #fa004e}
+#offer-stars img:nth-child(3){transform:scale(1.1)}
+.gift-price{position:absolute;inset:58% 0 auto;color:#fff4a1;font:bold 3.25cqw/1.25 Gulim,sans-serif;display:flex;align-items:center;justify-content:center;gap:1cqw;text-shadow:1px 2px #170006}
+.gift-price img{width:4.8cqw;height:4.8cqw;object-fit:contain;image-rendering:pixelated}
+#patron-shortage{font:bold 2.6cqw Gulim;color:#ff898e}
+#patron-shortage:empty{display:none}
+.gift-actions{position:absolute;inset:68% 17% auto;display:flex;gap:2cqw}
+#patron-offer .gift-actions button{width:50%;padding:0;margin:0;height:8.6cqw;background:linear-gradient(#fff,#a6a5ac 43%,#29262d 48%,#16121b 60%,#716972);border:.62cqw outset #ddd6d7;border-radius:1.6cqw;box-shadow:0 0 0 2px #08030c,0 3px 5px #000;color:white;font:bold 3.65cqw Gulim;letter-spacing:.2em;text-shadow:0 2px 2px #000,0 0 4px black;cursor:pointer}
+#patron-offer #patron-donate{background:linear-gradient(#ff9d65,#ee3849 42%,#9a001a 48%,#420012 66%,#be172a);border-color:#ffb483;color:#ffffbf;box-shadow:0 0 12px #ff1527}
+#patron-offer #patron-donate:disabled{filter:grayscale(.85);opacity:.55;cursor:default}
+#patron-offer .gift-actions button:enabled:is(:hover,:focus-visible){filter:brightness(1.35);outline:1px solid #ffde99}
+#patron-offer .gift-actions button:active{border-style:inset}
+
+.patron-wall.encore #patron-gallery button:enabled{
+ border-color:#ffdf59;box-shadow:0 0 5px #fff,0 0 14px #ff008f,0 0 2px 2px #ff9c00}
+.patron-wall.encore #patron-gallery button:enabled span{
+ color:#fffbb2;background:linear-gradient(#a50085,#4c0052);white-space:nowrap;font:bold clamp(8px,1.23vh,12px)/14px Gulim}
+@media(prefers-reduced-motion:no-preference){
+ .patron-wall.encore #patron-gallery button:enabled:not(:hover):not(:focus-visible){
+  animation:encore-wave 2.6s ease-in-out infinite}
+ .encore #patron-gallery button:nth-child(2){animation-delay:.15s!important}
+ .encore #patron-gallery button:nth-child(3){animation-delay:.3s!important}
+ .encore #patron-gallery button:nth-child(4){animation-delay:.45s!important}
+ .encore #patron-gallery button:nth-child(5){animation-delay:.6s!important}
+ @keyframes encore-wave{
+  0%,36%,100%{translate:0 0}
+  18%{translate:0 6px;border-color:white;filter:brightness(1.35);box-shadow:0 0 9px #fff,0 0 18px #f0c,0 0 22px #8400ff}
+ }
+}
+
+/* Reuse the mine's carved housings for the encore instruments. */
+body.in-service{--rail-width:min(15vw,26vh);--mix-hue:0deg}
+.in-service .terminal{width:min(calc(100vw - 1.68 * var(--rail-width)),165vh);min-width:0}
+.in-service .viewport-shell:before{filter:hue-rotate(calc(269deg + var(--mix-hue))) saturate(1.6) brightness(1.35) drop-shadow(0 0 8px #a80dff)}
+.in-service #ritual{filter:hue-rotate(var(--mix-hue))}
+.mix-rack{position:absolute;top:0;height:100%;width:var(--rail-width);display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:24vh repeat(2,11vh) 14vh;gap:1.6vh .5vh;padding:0 calc(var(--rail-width)*.19);align-content:center;justify-items:center;align-items:center;isolation:isolate;--light:#37ffff}
+.mix-rack.scratch{left:0}
+.mix-rack.prism{right:0;--light:#ff3ebf}
+.mix-rack:before{content:'';position:absolute;inset:0;z-index:-1;background:url('/Heaven-is-a-place-on-Earth/play/assets/hell-panel-imagegen-v1.png') center/100% 100% no-repeat;filter:hue-rotate(184deg) brightness(1.65) saturate(1.65) drop-shadow(0 0 9px #170061)}
+.mix-rack.prism:before{transform:scaleX(-1);filter:hue-rotate(280deg) brightness(1.6) saturate(2) drop-shadow(0 0 9px #500025)}
+.mix-rack button{position:relative;pointer-events:auto;touch-action:none;padding:0;aspect-ratio:1;border-radius:50%;border:.35vh outset #dbddff;
+ background:radial-gradient(ellipse at 35% 20%,#fff9 0%,transparent 27%),radial-gradient(#09031e 44%,#35146a 60%,#ccd8ff 64%,#30283a 73%);
+ box-shadow:0 0 0 3px #12091c,0 0 1vh var(--ink,var(--light));transition:scale .12s;display:grid;place-items:center;min-width:0}
+.mix-rack button:hover{scale:1.1;filter:brightness(1.4)}
+.mix-rack button:active{scale:.92}
+.mix-rack .mix-disc,.mix-rack .mix-hold{grid-column:span 2;width:min(100%,17vh);color:var(--light)}
+.mix-rack .mix-disc{cursor:grab;background:conic-gradient(#fff,#302953,#b9ecff,#402761,#fff,#7b9ba3,#fff)}
+.mix-rack .mix-disc i{position:absolute;inset:6%;border-radius:50%;transform:rotate(var(--angle,0deg));background:repeating-radial-gradient(transparent 0 3%,#29144677 4% 5%),conic-gradient(#fff 4deg,var(--light) 7deg,#08021d 25deg,#12122f 100deg,#9289cd 130deg,#07001f 170deg,#221249 310deg,var(--light));border:.4vh solid #0d0217}
+.mix-disc b{position:relative;border-radius:50%;background:#16052e;width:48%;font:bold min(4.5vw,6vh)/1 Arial;box-shadow:0 0 1vh var(--light)}
+.mix-rack .mix-pad{width:min(100%,8.8vh)}
+.mix-pad svg{width:58%;height:58%;fill:var(--ink);filter:drop-shadow(0 0 3px var(--ink))}
+.mix-rack .mix-pad[aria-pressed=true]{background:radial-gradient(white,var(--ink) 53%,#120136 67%);box-shadow:0 0 2vh var(--ink)}
+.mix-pad[aria-pressed=true] svg{fill:#1c0334}
+.mix-rack .mix-hold{width:min(85%,12vh);font:bold 6vh/1 Georgia;color:white;text-shadow:1px 2px 4px black;background:radial-gradient(ellipse at 35% 25%,white,transparent 21%),radial-gradient(var(--light),#14012c 62%,#f9cdff 66%,black)}
+.mix-hold:after{content:'HOLD';position:absolute;bottom:-2.6vh;font:bold 1.55vh/1 monospace;letter-spacing:.15em;color:var(--light)}
+.mix-hold.pushed{box-shadow:0 0 4vh var(--light)}
