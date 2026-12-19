@@ -3,7 +3,9 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
 const createEngine=require('./engine.cjs'),ROOT=path.resolve(__dirname,'..'),DATA=process.env.HEAVEN_DATA_DIR||path.join(__dirname,'private'),FILE=path.join(DATA,'room.json'),QAFILE=path.join(DATA,'qa.jsonl');
 fs.mkdirSync(DATA,{recursive:true});
 const hash=t=>crypto.createHash('sha256').update(t).digest('hex'),id=()=>crypto.randomUUID(),secret=()=>crypto.randomBytes(32).toString('hex');
-const passwordHash=crypto.scryptSync(process.env.HEAVEN_ADMIN_PASSWORD||'464726','heaven-admin-v1',32);
+const adminPassword=process.env.HEAVEN_ADMIN_PASSWORD;
+if(!adminPassword){console.error('HEAVEN_ADMIN_PASSWORD 환경변수가 설정되지 않았습니다. 관리자 비밀번호로 사용할 값을 HEAVEN_ADMIN_PASSWORD 환경변수에 지정한 뒤 다시 실행하세요. 예: HEAVEN_ADMIN_PASSWORD=your-password npm start');process.exit(1);}
+const passwordHash=crypto.scryptSync(adminPassword,'heaven-admin-v1',32);
 let room={round:id(),phase:'lobby',paused:false,duration:300,topK:3,elapsed:0,startAt:0,players:[],fuel:0,plans:0,qa:[],serial:0};
 if(fs.existsSync(FILE)){room=JSON.parse(fs.readFileSync(FILE,'utf8'));room.paused=true;if(room.phase==='countdown'){room.phase='lobby';room.startAt=0;}}
 if(fs.existsSync(QAFILE)){room.qa=fs.readFileSync(QAFILE,'utf8').trim().split('\n').filter(Boolean).slice(-50000).flatMap(line=>{try{return [JSON.parse(line)]}catch{return []}});}

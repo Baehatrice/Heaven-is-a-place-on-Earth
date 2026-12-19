@@ -2,11 +2,11 @@
 
 ## 실행
 
-프로젝트 폴더에서 Node.js 22 이상으로 `npm start`를 실행합니다. 별도 패키지 설치는 없습니다. Windows에서는 `start-heaven.cmd`를 더블클릭해도 됩니다. 서버 창을 닫으면 연결이 종료됩니다.
+프로젝트 폴더에서 Node.js 22 이상으로 `HEAVEN_ADMIN_PASSWORD` 환경변수를 지정해 `npm start`를 실행합니다. 별도 패키지 설치는 없습니다. Windows에서는 `HEAVEN_ADMIN_PASSWORD`를 환경변수로 지정한 뒤 `start-heaven.cmd`를 실행합니다. 서버 창을 닫으면 연결이 종료됩니다.
 
 - 참가자: http://localhost:3000/
 - 관리자: http://localhost:3000/admin
-- 초기 관리자 비밀번호: 464726
+- 관리자 비밀번호: 실행할 때 `HEAVEN_ADMIN_PASSWORD` 환경변수로 직접 지정합니다. 예: `HEAVEN_ADMIN_PASSWORD=원하는비밀번호 npm start` (PowerShell: `$env:HEAVEN_ADMIN_PASSWORD="원하는비밀번호"; npm start`, 명령 프롬프트: `set HEAVEN_ADMIN_PASSWORD=원하는비밀번호 && npm start`). 지정하지 않으면 서버가 시작되지 않습니다.
 - 같은 와이파이의 다른 컴퓨터: localhost 대신 서버 컴퓨터의 내부 IP를 사용합니다. Windows 방화벽에서 해당 서버 연결이 허용되어야 합니다.
 - HTML 파일을 직접 열면 기존 1인 로컬 모드입니다. 공동 플레이는 반드시 서버 주소로 접속합니다.
 
@@ -40,7 +40,7 @@ QA 다운로드는 `multiplayer-1` 형식입니다. 참가자별 서버 행동�
 
 지속 실행되는 Node 서버 한 대와 영구 디스크가 필요합니다. 정적 사이트만 올리는 호스팅으로는 공동 플레이를 실행할 수 없습니다. 아직 외부 배포는 하지 않았습니다.
 
-환경 설정: `PORT`(기본 3000), `HOST`(기본 0.0.0.0), `HEAVEN_DATA_DIR`(영구 저장 경로), `HEAVEN_ADMIN_PASSWORD`(관리자 비밀번호 변경), `HEAVEN_HTTPS=1`(HTTPS 배포에서 보안 쿠키 사용). 외부 배포는 HTTPS를 사용하고 서버 하나로 운영하세요. 여러 서버 인스턴스 간 상태 공유는 아직 지원하지 않습니다.
+환경 설정: `PORT`(기본 3000), `HOST`(기본 0.0.0.0), `HEAVEN_DATA_DIR`(영구 저장 경로), `HEAVEN_ADMIN_PASSWORD`(필수, 관리자 비밀번호), `HEAVEN_HTTPS=1`(HTTPS 배포에서 보안 쿠키 사용). 외부 배포는 HTTPS를 사용하고 서버 하나로 운영하세요. 여러 서버 인스턴스 간 상태 공유는 아직 지원하지 않습니다.
 
 현재 구현은 한 방에 어드민 + 8명입니다. 여러 독립 로비를 동시에 운영하는 시스템은 아닙니다. 실제 행사 전에는 현장 와이파이와 사용할 기기 8대로 최종 리허설이 필요합니다.
 
